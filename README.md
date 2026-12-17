@@ -11,11 +11,9 @@ Situs utama **Nikahiya.id** — landing page dan katalog template undangan digit
 
 ## Struktur & Asset Web
 
-- **Root:**
-  - `favicon.ico`, `site.webmanifest`
-- **Icons (`assets/icons/`):**
-  - `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png`
-  - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
+- **Icons & Manifest (`assets/icons/`):**
+  - `favicon.ico`, `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png`
+  - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`
 - **Open Graph (`assets/images/`):**
   - `og-social-card.png` (1200×630)
 - **Logo SVG (`assets/logo/`):**
