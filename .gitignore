@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Environment & Local Secrets
+.env
+.env.*
+.dev.vars
+*.log
+
+# Cloudflare Pages local tooling
+.wrangler/
+
+# ECC runtime dependencies & machine-local install state
+.agents/node_modules/
+.agents/ecc-install-state.json
