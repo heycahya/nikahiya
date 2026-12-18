@@ -9,11 +9,12 @@ Situs utama **Nikahiya.id** — landing page, katalog template undangan digital,
 - **Repositori:** `heycahya/nikahiya` (`main`)
 - **Status saat ini:** Fase 0 — Fondasi (PRD & Copy final di `.agents/docs/`, ECC terpasang di `.agents/`, aset brand & QRIS siap)
 
-## Dokumentasi (`.agents/docs/`)
+## Dokumentasi (`.agents/docs/`) & Issues (`.agents/issues/`)
 
 - `prd.md` — PRD v1.0 Final (spesifikasi produk, aturan bisnis, alur, skema data, panduan agent)
-- `copy.md` — Copywriting & label UI resmi Nikahiya.id
-- `design.md` — Panduan desain UI (kosong, disiapkan untuk tahap desain)
+- `copy.md` — Copywriting & label UI resmi Nikahiya.id v1.0 Final
+- `design.md` — Panduan desain UI v1.0 (adopsi sistem editorial `claude` VoltAgent + Brand Guidelines Nikahiya)
+- `.agents/issues/` — Daftar issue perencanaan bertahap dari Planner (Model A) yang disinkronkan ke GitHub Issues `heycahya/nikahiya`
 
 ## Struktur & Asset Web
 
