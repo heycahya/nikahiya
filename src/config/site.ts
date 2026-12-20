@@ -52,13 +52,19 @@ export function getWhatsAppNumber(): string {
     : DEFAULT_WHATSAPP_NUMBER;
 }
 
-export function buildWhatsAppUrl(themeName?: string): string {
+export function buildWhatsAppUrl(
+  themeName?: string,
+  phoneNumber?: string,
+): string {
   const trimmedTheme = themeName?.trim();
   const message = trimmedTheme
     ? `Halo kak, aku mau konsultasi dulu soal tema ${trimmedTheme} di Nikahiya.id.`
     : "Halo kak, aku mau konsultasi dulu soal undangan digital di Nikahiya.id.";
+  const cleanedPhone = phoneNumber?.replace(/\D/g, "");
+  const targetNumber =
+    cleanedPhone && cleanedPhone.length > 0 ? cleanedPhone : getWhatsAppNumber();
 
-  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export const FOOTER_CONTACTS: readonly FooterContactItem[] = [
