@@ -1,12 +1,10 @@
 :root {
-  /* Brand & Accent */
   --color-primary: #A3381E;
   --color-primary-active: #862C16;
   --color-primary-soft: #F2DFD5;
   --color-primary-disabled: #DECBB8;
   --color-accent-clay: #E6BFA9;
 
-  /* Surfaces & Neutrals */
   --color-canvas: #F6EDD9;
   --color-surface-soft: #FAF5EA;
   --color-surface-card: #EFE3CA;
@@ -16,7 +14,6 @@
   --color-hairline: #DDD0B8;
   --color-hairline-soft: #EAE0CB;
 
-  /* Ink & Text */
   --color-ink: #2B140E;
   --color-body: #432820;
   --color-muted: #5E463F;
@@ -27,7 +24,6 @@
   --color-mono-dark: #111111;
   --color-mono-light: #FFFFFF;
 
-  /* Semantic Status */
   --color-success: #2E6F40;
   --color-success-surface: #E3EFE6;
   --color-warning: #A66314;
@@ -37,7 +33,6 @@
   --color-info: #3B5998;
   --color-info-surface: #E5EAF5;
 
-  /* Border Radius */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -46,7 +41,6 @@
   --radius-frame: 28px;
   --radius-pill: 9999px;
 
-  /* Spacing */
   --space-xxs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
@@ -59,16 +53,13 @@
   --container-max: 1200px;
   --nav-height: 64px;
 
-  /* Elevation & Focus */
   --shadow-ambient: 0 12px 32px -12px rgba(43, 20, 14, 0.14);
   --focus-ring: 0 0 0 3px rgba(163, 56, 30, 0.16);
 
-  /* Typography Stacks */
   --font-display: var(--font-switzer), var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: var(--font-plus-jakarta-sans), var(--font-switzer), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Responsive Type Scale (Mobile 360px Base) */
   --text-display-xl-size: 2rem;
   --text-display-xl-leading: 1.08;
   --text-display-xl-tracking: -0.03em;

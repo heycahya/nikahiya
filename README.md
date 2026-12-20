@@ -7,7 +7,7 @@ Situs utama **Nikahiya.id** — landing page, katalog template undangan digital,
 - **Domain target:** `nikahiya.my.id` (belum disambungkan)
 - **Tech stack:** Next.js (App Router) + TypeScript, Tailwind CSS v4, Supabase (Postgres, Auth, Storage), Vercel (deploy dari branch `main`)
 - **Repositori:** `heycahya/nikahiya` (`main`)
-- **Status saat ini:** Fase 1 — Slice 1 (Bootstrap Next.js + TypeScript, Design Tokens, Font & Layout Shell)
+- **Status saat ini:** Fase 1 — Slice 2 (Supabase Schema, RLS, Storage, Auth Admin & Core Pricing/Order/Invoice Logic)
 
 ## Menjalankan Secara Lokal
 
@@ -45,10 +45,20 @@ npm run build
   - `assets/icons/` — favicon SVG/PNG, `apple-touch-icon.png`, `icon-{192,512}.png`, `site.webmanifest`
   - `assets/images/` — `og-social-card.png` (1200×630), `qris-nikahiya.jpg` (`NIKAHIYA ID, Service`, `NMID: ID1026564194599`)
   - `assets/logo/{symbol,horizontal,stacked}/` — 10 file SVG transparan resmi
+- **`supabase/`:**
+  - `migrations/` — `0001_initial_schema.sql`, `0002_storage_and_rls.sql`, `0003_functions_and_views.sql`
+  - `seed.sql` — 1 theme awal (`Azure Modern`) dan `site_settings` default (`Rp219.000`, tanpa promo aktif/dummy)
+  - `README.md` — panduan setup migrasi dan akun admin tunggal di Supabase
 - **`src/`:**
-  - `app/` — `layout.tsx` (metadata, fonts, shell), `globals.css`, `page.tsx`
+  - `middleware.ts` — proteksi route `/admin/*` via sesi Supabase Auth SSR
+  - `app/` — `layout.tsx`, `globals.css`, `page.tsx`, `admin/login/`, `admin/page.tsx`
   - `components/layout/` — `Navbar.tsx`, `MobileNavDrawer.tsx`, `Footer.tsx`, beserta unit tests
   - `config/site.ts` — Konstanta brand, link navigasi, 5 kontak resmi, dan helper WhatsApp
+  - `lib/domain/` — perhitungan harga, promo, kode order, invoice, dan schema validasi Zod
+  - `lib/supabase/` — env guard, client browser/server/`server-only` admin, storage helper
+  - `lib/auth/admin.ts` — verifikasi admin tunggal terhadap tabel `admin_users`
+  - `lib/services/` — pembacaan settings, katalog aktif + rating, pembuatan order & tracking
+  - `types/` — tipe domain & interface row database
   - `styles/tokens.css` — Seluruh design tokens dari `.agents/docs/design.md`
   - `test/setup.ts` — Konfigurasi Vitest + Testing Library
 
