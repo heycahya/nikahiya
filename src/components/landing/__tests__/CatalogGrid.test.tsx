@@ -63,7 +63,9 @@ describe("CatalogGrid & ProductCard", () => {
       screen.queryByRole("button", { name: "Show More" }),
     ).not.toBeInTheDocument();
 
-    const preview = screen.getByRole("link", { name: "Preview" });
+    const preview = screen.getByRole("link", {
+      name: "Preview (membuka tab baru)",
+    });
     expect(preview).toHaveAttribute("href", "https://demo.example.com/1");
     expect(preview).toHaveAttribute("target", "_blank");
     expect(preview).toHaveAttribute("rel", "noopener noreferrer");

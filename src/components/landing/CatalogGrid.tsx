@@ -24,7 +24,7 @@ export function CatalogGrid({
 
   if (templates.length === 0) {
     return (
-      <div className="mt-8 rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-6 text-center text-[15px] text-[var(--color-muted)]">
+      <div className="mt-8 rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6 text-center text-[15px] text-[var(--color-muted)]">
         Belum ada tema yang tersedia saat ini.
       </div>
     );

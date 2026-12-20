@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import {
   SITE_ASSETS,
   SITE_DESCRIPTION,
@@ -11,30 +11,10 @@ import {
 } from "@/config/site";
 import "./globals.css";
 
-const switzer = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Switzer-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Switzer-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Switzer-Semibold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Switzer-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-switzer",
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -113,17 +93,33 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${switzer.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* Material Symbols subset for landing navigation and iconography; custom-font rule doesn't understand variable icon axes. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_downward,arrow_forward,arrow_upward,celebration,chat,check_circle,chevron_right,close,design_services,edit,edit_note,event_available,expand_more,help,home,link,mail,menu,open_in_new,palette,person,qr_code_2,receipt_long,route,schedule,star,style,task_alt,verified,waving_hand&display=swap"
+        />
+      </head>
       <body className="flex min-h-dvh flex-col bg-[var(--color-canvas)] text-[var(--color-body)]">
         <a href="#main-content" className="sr-skip-link">
           Loncat ke konten utama
         </a>
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

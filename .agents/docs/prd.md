@@ -322,20 +322,19 @@ Catatan untuk F-15, F-26, dan F-27: testimoni hanya boleh ditampilkan jika benar
 
 Navbar: kiri logo Nikahiya.id; tengah Beranda, Produk, Cara Order, FAQ; kanan **Kontak**. Klik Kontak scroll ke footer (kontak lengkap hanya ada di footer). Tidak ada tombol lain di navbar. Di HP, menu masuk ke hamburger.
 
-1. Hero: badge "Dibuat Khusus Untuk Kamu", headline "Bantu Sambut Tamu Sebelum Datang", sub "Kami buatkan undangan digital premium dengan nama tamu personal dan RSVP real-time, siap 2x24 jam setelah data lengkap, maks. 2 revisi.", tombol Lihat Tema (masuk ke section Produk) dan Konsultasi WA. Mockup HP: 1 layar saja, ukuran patokan 390x844, menampilkan cover Azure Modern yang terbuka dengan nama tamu di sampul. Layar RSVP dan countdown tidak ikut di Hero; keduanya tampil di section penjelasan di bawah Hero. Di bawah CTA ada trust strip berisi fakta yang bisa dicek: "2x24 jam · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar via QRIS". Tidak ada angka achievement / pencapaian yang dikarang di Hero atau di mana pun di site; angka asli baru boleh tampil setelah ada data order nyata, lengkap dengan periode / tanggalnya. Copy lengkapnya di copy.md.
-2. Penjelasan singkat: undangan sebagai salam pertama ke tamu, bukan sekadar link berisi tanggal dan lokasi.
-3. Kenapa Nikahiya — 4 poin, urut tetap seperti ini (copy lengkapnya di copy.md, tiap poin 1–2 kalimat konkret):
-   - Dibuat khusus untuk kalian, bukan template yang dipakai ulang (dikerjakan per order)
-   - Tamu disambut dengan namanya, sebelum hari H (nama tiap tamu tampil di cover undangan)
-   - Semua yang perlu ada, dalam satu tautan (RSVP real-time, galeri, musik, peta, countdown, love story)
-   - Jelas dari awal: harga, waktu, dan revisi (Rp219.000, lunas via QRIS, jadi 2x24 jam setelah data lengkap, revisi maks 2x)
-4. Katalog atau preview template, mengarah ke halaman katalog. Tiap produk tampil sebagai satu card (Section 5.2); tidak ada halaman detail produk. Penempatan card: grid biasa, tampil 9 produk pertama, tombol Show More hanya muncul kalau produk sudah lebih dari 9.
-5. Harga, persis mengikuti Section 5. Tidak ada promo yang tampil secara default; harga dan campaign (kalau admin mengaktifkannya) tampil di card produk dan checkout, mengikuti BR-01 dan BR-02.
-6. Cara order dalam langkah singkat: pilih theme, klik Beli, checkout 3 langkah (Data, Bayar, Selesai), bayar lunas via QRIS dalam 1x24 jam, kirim data, undangan dikerjakan. Konsultasi tetap ditawarkan sebagai jalur terpisah lewat WhatsApp.
-7. Testimoni: card testimoni yang sudah disetujui admin (Section 5.3). Section ini hanya muncul jika sudah ada testimoni yang disetujui; sebelum itu section ini tidak ada di halaman.
-8. Pertanyaan yang sering diajukan: 5 pertanyaan, ditampilkan sebagai accordion.
-9. CTA akhir: header "Siap Disambut Sebelum Datang?", sub "Pilih temamu, bayar lunas via QRIS, link jadi 2x24 jam.", dua tombol Beli Sekarang (masuk ke section Produk, lanjut checkout dari card) dan Konsultasi WA.
-10. Footer: logo dan tagline, link Beranda / Produk / Cara Order / FAQ, kontak lengkap (WhatsApp 0877-2314-3269, Gmail nikahiya.id@gmail.com, Instagram @nikahiya.id, Facebook Nikahiya ID, Threads @nikahiya.id), catatan pembayaran via QRIS, dan copyright.
+1. Hero: badge "Dibuat khusus per pasangan", headline "Undangan digital yang menyapa setiap tamu.", sub "Satu link rapi dengan nama tamu di sampul dan RSVP langsung. Jadi 2x24 jam setelah data lengkap, termasuk 2x revisi.", tombol Lihat Tema (masuk ke section Produk) dan Konsultasi WA. Mockup HP: 1 layar dari aset screenshot asli demo Azure Modern (`hero-mockup-azure-modern.webp`) yang menampilkan cover terbuka dengan nama tamu di sampul. Di bawah CTA ada trust strip berisi fakta yang bisa dicek: "Jadi 2x24 jam · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar QRIS". Tidak ada angka achievement / pencapaian yang dikarang di Hero atau di mana pun di site. Copy lengkapnya di copy.md v2.0.
+2. Kenapa Nikahiya — 4 poin dalam kartu terpisah (per-card) dengan ikon Material 3, copy lengkap di copy.md:
+   - Dirangkai khusus untuk kalian
+   - Tamu disapa dengan namanya
+   - Semua informasi di satu link
+   - Harga dan aturan jelas sejak awal (Rp219.000, lunas via QRIS, jadi 2x24 jam setelah data lengkap, revisi maks 2x)
+3. Katalog atau preview template, mengarah ke `#produk`. Tiap produk tampil sebagai satu card (Section 5.2) dengan cover asli (`cover-azure-modern.webp`); tidak ada halaman detail produk. Penempatan card: grid biasa, tampil 9 produk pertama, tombol Show More hanya muncul kalau produk sudah lebih dari 9.
+4. Harga, persis mengikuti Section 5. Tidak ada promo yang tampil secara default; harga dan campaign (kalau admin mengaktifkannya) tampil di card produk dan checkout, mengikuti BR-01 dan BR-02.
+5. Cara order dalam 4 langkah singkat: pilih theme, klik Beli, checkout 3 langkah (Data, Bayar, Selesai), bayar lunas via QRIS dalam 1x24 jam, kirim data, undangan dikerjakan. Konsultasi tetap ditawarkan sebagai jalur terpisah lewat WhatsApp.
+6. Testimoni: card testimoni yang sudah disetujui admin (Section 5.3). Section ini hanya muncul jika sudah ada testimoni yang disetujui; sebelum itu section ini tidak ada di halaman.
+7. Pertanyaan yang sering diajukan: 5 pertanyaan, ditampilkan sebagai accordion dengan transisi mulus.
+8. CTA akhir: header "Siap menyambut tamumu?", sub "Pilih tema, bayar lunas via QRIS, undangan siap dalam 2x24 jam.", dua tombol Beli Sekarang (masuk ke section Produk, lanjut checkout dari card) dan Konsultasi WA.
+9. Footer: logo dan tagline, link Beranda / Produk / Cara Order / FAQ, 5 kontak lengkap ber-ikon (WhatsApp 0877-2314-3269, Gmail nikahiya.id@gmail.com, Instagram @nikahiya.id, Facebook Nikahiya ID, Threads @nikahiya.id), catatan pembayaran via QRIS, copyright standar, baris kredit personal, dan kredit pembuat menuju Instagram `@heycahya`.
 
 ### 6.2 Kerangka dashboard admin
 
@@ -503,7 +502,8 @@ Catatan konsep data:
 - Calon pengantin membuka site dari HP, kebanyakan dari link Instagram, Threads, atau WhatsApp.
 - Satu akun admin cukup karena operatornya hanya Nikahiya sendiri.
 - Logo yang dipakai adalah logo yang sudah dibuat Nikahiya: huruf N berbentuk pintu lengkung berwarna cream di atas terracotta `#A4381E`.
-- Identitas brand mengikuti Modern Architectural Editorial: terracotta dan cream sebagai warna utama.
+- Identitas brand mengikuti Crisp Modern Editorial: Pure White, Warm Soft Stone, Terracotta (`#A3381E`), dan Deep Charcoal.
+- Sumber kebenaran dokumen desain UI: [design.md](design.md) (`v2.0`) dan [ui-guideline.md](ui-guideline.md) (`v1.0`).
 
 ---
 

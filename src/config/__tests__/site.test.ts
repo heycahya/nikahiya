@@ -24,6 +24,8 @@ describe("site config & migrated public assets", () => {
       `public${SITE_ASSETS.logoHorizontalTerracotta}`,
       `public${SITE_ASSETS.logoHorizontalCream}`,
       `public${SITE_ASSETS.logoSymbolTerracotta}`,
+      `public${SITE_ASSETS.heroMockupAzure}`,
+      `public${SITE_ASSETS.coverAzureModern}`,
       `public${SITE_ASSETS.ogImage}`,
       `public${SITE_ASSETS.qrisImage}`,
       `public${SITE_ASSETS.manifest}`,

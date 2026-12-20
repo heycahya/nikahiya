@@ -1,14 +1,13 @@
 # Copy Nikahiya.id
 
-Semua teks yang tampil di website Nikahiya.id, dikumpulin di satu file ini.
+Semua teks resmi website Nikahiya.id terkumpul di dokumen ini.
+[prd.md](prd.md) memegang kerangka fitur dan aturan bisnis, [design.md](design.md) memegang token visual, [ui-guideline.md](ui-guideline.md) memegang struktur UI riil, dan dokumen ini memegang seluruh teks publik, checkout, invoice, serta label dashboard.
 
-PRD pegang kerangka, alur, fitur, dan aturan. File ini pegang isiannya: teks navbar, Hero, produk, cara order, FAQ, footer, checkout, invoice, dan label di dashboard. Kalau ada teks yang mau diganti, ganti di sini dulu, baru PRD dan website ngikutin.
-
-**Versi:** 1.0 Final — 18 Desember 2026
+**Versi:** 2.0 — 20 Desember 2026 *(Nada suara: minimalis elegan, ringkas, alami, non-AI)*
 
 ## Aturan yang mengikat semua copy
 
-Angka dan aturan di bawah ini muncul di banyak tempat: Hero, card produk, checkout, FAQ, dan invoice. Semua tempat harus pakai versi yang sama.
+Angka dan aturan inti di bawah ini berlaku seragam di seluruh permukaan (Hero, card produk, checkout, FAQ, invoice, dashboard):
 
 | Hal | Teks resminya |
 | :--- | :--- |
@@ -23,13 +22,12 @@ Angka dan aturan di bawah ini muncul di banyak tempat: Hero, card produk, checko
 | Link undangan aktif | 1 tahun sejak tanggal acara |
 | Batas order | Tidak ada batas maksimal order yang ditulis di copy publik |
 
-Yang tidak boleh muncul di copy mana pun:
+Larangan mutlak di semua copy:
+- Jangan menampilkan harga selain nilai dari dashboard, atau teks promo ketika tidak ada campaign aktif.
+- Jangan mengarang angka pencapaian ("100+ pasangan", dsb.), kuota palsu, testimoni contoh, atau kode promo contoh.
+- Jangan menjanjikan DP, cicilan, atau pembayaran via transfer bank/rekening untuk launch ini.
 
-- Harga selain harga yang diatur di dashboard, dan promo apa pun selama tidak ada campaign yang aktif di dashboard.
-- Batas maksimal order, kuota order, atau angka achievement yang tidak berasal dari data asli.
-- Janji DP atau cicilan. Pembayarannya lunas di awal, titik.
-- Testimoni karangan. Testimoni cuma tampil kalau asalnya dari order yang sudah selesai dan sudah disetujui admin. Lihat section Testimoni.
-- Kode promo contoh. Kode cuma ada kalau admin membuat campaign / kode promo di dashboard.
+---
 
 ## Navbar
 
@@ -39,167 +37,130 @@ Yang tidak boleh muncul di copy mana pun:
 | Tengah | Beranda, Produk, Cara Order, FAQ |
 | Kanan | Kontak |
 
-Klik logo balik ke Beranda. Menu Katalog dan Harga tidak dipakai, karena isinya sudah masuk ke Produk. Tombol Order Sekarang juga tidak dipakai di navbar.
+Klik logo kembali ke Beranda (`/`). Klik **Kontak** scroll halus ke `#footer`. Di layar mobile (`360px`), menu masuk ke tombol **Menu** dengan drawer navigasi lengkap.
 
-**Kontak di navbar kanan:** klik Kontak mengarah ke footer (scroll ke bagian kontak di footer), bukan ke halaman baru dan bukan langsung membuka WhatsApp. Kontak lengkapnya tetap cuma ada di footer.
-
-Di HP, menu Beranda, Produk, Cara Order, FAQ, dan Kontak masuk ke hamburger.
+---
 
 ## Hero
 
-Tidak ada teks promo dan tidak ada batas maksimal order di Hero.
+Tidak ada teks promo dan tidak ada angka pencapaian karangan di Hero.
 
 | Elemen | Teks |
 | :--- | :--- |
-| Badge | Dibuat Khusus Untuk Kamu |
-| Header | Bantu Sambut Tamu Sebelum Datang |
-| Sub header | Kami buatkan undangan digital premium dengan nama tamu personal dan RSVP real-time, siap 2x24 jam setelah data lengkap, maks. 2 revisi. |
+| Badge | Dibuat khusus per pasangan |
+| Header | Undangan digital yang menyapa setiap tamu. |
+| Sub header | Satu link rapi dengan nama tamu di sampul dan RSVP langsung. Jadi 2x24 jam setelah data lengkap, termasuk 2x revisi. |
 | CTA utama | Lihat Tema |
 | CTA kedua | Konsultasi WA |
 
 | Tombol | Tujuan |
 | :--- | :--- |
-| Lihat Tema | Masuk ke section Produk |
-| Konsultasi WA | Buka WhatsApp buat tanya dulu |
+| Lihat Tema | Scroll ke section `#produk` |
+| Konsultasi WA | Buka WhatsApp untuk tanya-tanya sebelum order |
 
 ### Mockup preview HP di Hero
-
-Di samping / di bawah copy Hero ada satu mockup HP, ukuran patokan 390x844. Isinya satu layar saja: cover theme pertama **Azure Modern** yang sudah terbuka dan menampilkan nama tamu di cover. Itu visual, bukan copy, jadi teks di dalam mockup mengikuti data demo Azure Modern yang asli.
-
-Mockup kedua, misalnya layar RSVP dan countdown, tidak ditaruh di Hero. Kalau dipakai, tempatnya di bawah Hero.
+Menggunakan aset gambar mockup HP asli (`public/assets/images/hero-mockup-azure-modern.webp`) dari screenshot live demo pertama **Azure Modern** (`01-azure-modern`), menampilkan sampul undangan dengan nama tamu di cover.
 
 ### Trust strip di bawah CTA Hero
 
-Di bawah tombol Hero ada satu baris trust strip. Isinya fakta layanan yang bisa dicek:
+> Jadi 2x24 jam · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar QRIS
 
-> 2x24 jam setelah data lengkap · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar via QRIS
+*(Section `Penjelasan singkat` / `IntroSection` ditiadakan di v2.0 agar halaman langsung ringkas dan fokus.)*
 
-Angka achievement asli, misalnya jumlah order selesai atau jumlah testimoni, baru boleh ditampilkan setelah datanya benar-benar ada dari dashboard, lengkap dengan periodenya. Selama belum ada data asli, angka itu tidak ditampilkan. Tidak ada teks seperti "100+ pasangan" atau "dipercaya ribuan orang" di copy mana pun.
-
-Urutan ordernya tetap dari sini dan dari section Produk. Orang yang masih ragu bisa konsultasi dulu, orang yang sudah yakin bisa lanjut lihat tema dan beli.
-
-## Penjelasan singkat
-
-Satu paragraf pendek di bawah Hero, sebelum section Kenapa Nikahiya.
-
-> Undangan itu salam pertama ke tamu. Sebelum hari H, sebelum mereka datang, yang mereka buka duluan adalah link dari kalian. Di Nikahiya, tamu yang buka link itu disambut pakai namanya sendiri. Tanggal, lokasi, RSVP, galeri, dan musik sudah ada di dalam satu link yang sama.
+---
 
 ## Kenapa Nikahiya
 
 - Header section: Kenapa Nikahiya
 
-Empat poin, urutannya tetap seperti ini. Tiap poin pakai angka atau aturan yang bisa dicek, bukan pujian umum.
+Empat poin dalam kartu terpisah (per-card) dengan ikon Material 3, ditulis singkat tanpa pujian berlebih:
 
-**1. Dibuat khusus untuk kalian, bukan template yang dipakai ulang**
+**1. Dirangkai khusus untuk kalian**
 
-Undanganmu dibuat per order, mengikuti cerita dan gaya kalian, jadi tiap undangan dikerjakan satu per satu.
+Setiap undangan disusun per order sesuai cerita dan detail acaramu, bukan template massal yang tinggal ganti nama.
 
-**2. Tamu disambut dengan namanya, sebelum hari H**
+**2. Tamu disapa dengan namanya**
 
-Nama tiap tamu tampil di cover undangannya. Tamu buka link, yang menyambut namanya sendiri.
+Nama tamu muncul langsung di halaman sampul sejak link dibuka. Kesan pertama terasa lebih hangat dan personal.
 
-**3. Semua yang perlu ada, dalam satu tautan**
+**3. Semua informasi di satu link**
 
-RSVP real-time, galeri foto, musik, peta lokasi, countdown, dan love story ada di satu link. Tamu tidak perlu buka link lain, dan kamu tidak perlu rekap konfirmasi hadir manual dari chat.
+RSVP real-time, galeri foto, musik, peta lokasi, hitung mundur, hingga love story tersimpan rapi dalam satu tautan.
 
-**4. Jelas dari awal: harga, waktu, dan revisi**
+**4. Harga dan aturan jelas sejak awal**
 
-Harga Rp219.000. Bayar lunas via QRIS, jadi 2x24 jam setelah data lengkap, revisi maksimal 2x. Semua tertulis sebelum kamu checkout.
+Satu harga Rp219.000, bayar lunas via QRIS. Selesai 2x24 jam setelah data lengkap, revisi maksimal 2x.
+
+---
 
 ## Produk
 
-Launch pakai 1 produk dulu: theme pertama **Azure Modern**. Produk berikutnya ditambah dari dashboard admin, teks katalog di bawah ini tidak perlu diganti tiap ada produk baru.
+Launch pakai 1 produk dulu: theme pertama **Azure Modern**. Produk berikutnya ditambah dari dashboard admin tanpa perlu mengubah copy section ini.
 
-Kategori utamanya satu: Undangan Digital Web. Klasifikasi berdasarkan tema dipakai dari sekarang: tiap theme adalah satu produk di katalog.
-
-Tampilannya grid biasa. Grid menampilkan 9 produk pertama. Kalau jumlah produk sudah lebih dari 9, di bawah grid muncul tombol **Show More** buat menampilkan sisanya. Selama produknya masih 9 atau kurang, tombol itu tidak muncul. Buat launch dengan 1 produk, tombol itu belum tampil.
+Grid menampilkan 9 produk pertama; tombol **Show More** hanya muncul bila jumlah produk aktif sudah lebih dari 9.
 
 ### Teks section Produk
 
 - Header: Pilih tema undanganmu
-- Sub header: Lihat demonya dulu. Kalau cocok, lanjut checkout. Kalau masih ragu, konsultasi dulu di WA.
-- Tombol di bawah grid, cuma muncul kalau produk lebih dari 9: Show More
+- Sub header: Coba demo langsungnya. Cocok, lanjut checkout. Mau tanya dulu, silakan chat WA.
+- Tombol muat tambahan (hanya jika > 9): Show More
 
 ### Card produk
 
-Isi satu card, urut dari atas:
+Urutan elemen dari atas:
 
 | Elemen | Isi |
 | :--- | :--- |
-| Cover | Gambar preview theme |
-| Badge | Hanya tampil kalau badge-nya diisi di data produk di dashboard. Kalau belum ada datanya, badge tidak ditampilkan |
-| Disc | Hanya tampil kalau ada campaign / promo yang aktif di dashboard. Kalau tidak ada campaign aktif, tidak ada harga coret dan tidak ada label diskon |
-| Rating | Dihitung dari testimoni yang disetujui untuk theme ini, dibulatkan ke 0,5 terdekat, tampil bareng jumlah ulasannya. Tidak tampil sebelum ada testimoni asli pertama yang disetujui |
-| Nama theme | Theme pertama: Azure Modern |
-| Harga | Rp219.000, diatur admin dari dashboard (menu Konten & Harga). Harga di card dan di checkout selalu mengambil harga yang sama dari dashboard |
+| Cover | Gambar preview theme (`cover-azure-modern.webp` untuk Azure Modern) |
+| Badge | Hanya tampil jika badge diisi di dashboard |
+| Disc | Hanya tampil jika ada campaign / promo aktif di dashboard |
+| Rating | Rata-rata rating testimoni Disetujui dibulatkan ke 0,5 + jumlah ulasan. Tidak tampil sebelum ada testimoni disetujui |
+| Nama theme | Azure Modern |
+| Harga | Rp219.000 (mengikuti harga aktif di dashboard Konten & Harga) |
 | CTA | Preview + Beli |
 
-Di card ada dua CTA: **Preview** membuka link demo template yang live di tab baru, **Beli** langsung masuk checkout. Tidak ada halaman detail produk.
+- **Preview** membuka link demo live di tab baru.
+- **Beli** langsung menuju Checkout Langkah 1 (`/checkout?theme=<slug>`). Tidak ada halaman detail produk.
 
-Tag tema dan deskripsi produk adalah data produk asli, diisi dari dashboard.
-
-### Tidak ada halaman detail produk
-
-Tidak ada teks halaman detail. Alurnya langsung dari card: Preview buka demo live di tab baru, Beli masuk checkout 3 langkah (Data, Bayar, Selesai).
+---
 
 ## Cara Order
 
 - Header section: Cara Order
-- Sub header: Empat langkah. Ordernya di web, konsultasinya tetap bisa di WA.
+- Sub header: Empat langkah singkat. Checkout langsung di web, konsultasi kapan saja lewat WA.
 
 | Langkah | Judul | Teks |
 | :--- | :--- | :--- |
-| 1 | Pilih tema | Buka Produk, klik Preview buat cek demonya. |
-| 2 | Checkout dan bayar | Isi data di web, bayar lunas via QRIS dalam 1x24 jam. Tidak ada DP. |
-| 3 | Kirim data dan revisi | Kirim data lengkap setelah bayar terverifikasi. Revisi maksimal 2x. |
-| 4 | Link jadi | Undangan selesai 2x24 jam setelah data lengkap diterima. Link final dikirim ke kamu, aktif 1 tahun sejak tanggal acara. |
+| 1 | Pilih tema | Buka katalog dan klik Preview untuk mencoba demo aslinya. |
+| 2 | Checkout & bayar QRIS | Isi data singkat lalu bayar lunas via QRIS dalam 1x24 jam. Tanpa DP. |
+| 3 | Kirim data & revisi | Setelah pembayaran terverifikasi, kirim data acaramu. Tersedia hingga 2x revisi. |
+| 4 | Link siap dibagikan | Selesai 2x24 jam setelah data lengkap. Link final aktif 1 tahun sejak tanggal acara. |
 
-Catatan di bawah langkah: Mau tanya dulu sebelum checkout juga bisa. Klik Konsultasi WA, ngobrol dulu, ordernya tetap diarahkan ke checkout web biar tercatat rapi.
+Catatan di bawah langkah: Masih ingin tanya-tanya dulu? Chat lewat WhatsApp sebelum checkout, nanti tetap kami arahkan ke order web biar rapi.
+
+---
 
 ## Harga dan promo / campaign
 
-Tidak ada section Harga terpisah di landing page. Harganya sudah ada di card produk dan checkout, jadi tidak diulang di menu atau section sendiri.
+Tidak ada section Harga terpisah; seluruh informasi harga tampil di blok Katalog dan ringkasan Checkout, mengikuti nilai dari menu **Konten & Harga** di dashboard.
 
-**Harga bisa diatur di dashboard admin.** Harga default-nya Rp219.000, satu harga global untuk semua theme. Admin mengubah harga dari dashboard (menu Konten & Harga), dan harga yang tampil di card produk, checkout, dan invoice selalu mengikuti harga dari dashboard itu. Tidak perlu ubah kode atau ubah file copy ini tiap harga berubah.
-
-Teks harga resmi, dipakai sama persis di card dan checkout:
+Teks harga & ketentuan resmi:
 
 > Rp219.000. Bayar lunas via QRIS sebelum pengerjaan dimulai. Revisi maksimal 2x, selesai 2x24 jam setelah data lengkap. Link undangan aktif 1 tahun sejak tanggal acara.
 
-**Promo / campaign: tidak ada yang aktif dulu.** Tidak ada teks promo, badge diskon, harga coret, atau banner promo di site selama tidak ada campaign yang aktif.
+**Promo / campaign:** Tidak ada campaign aktif secara default. Label diskon, harga coret, dan banner campaign hanya muncul selama ada campaign aktif dari dashboard.
 
-Kalau nanti ada campaign, Nikahiya yang input sendiri dari dashboard (menu Promo / Campaign): nama campaign, periode, jenis potongan (nominal atau persen), nilai potongan, dan kode promo kalau campaign-nya pakai kode. Selama campaign itu aktif, barulah disc, harga coret, dan teks campaign tampil di card produk dan checkout, mengikuti data campaign dari dashboard. Setelah periodenya selesai atau campaign dinonaktifkan, tampilannya hilang lagi.
-
-Jangan tampilkan kode promo contoh dan jangan karang nama atau angka campaign di copy ini.
+---
 
 ## Testimoni
 
-Posisi section ini sebelum FAQ.
+Posisi sebelum FAQ. Header section: **Kata Mereka**.
 
-- Header section: Kata Mereka
+- Hanya menampilkan testimoni berstatus **Disetujui** di dashboard, sesuai urutan yang diatur admin.
+- Disembunyikan sepenuhnya jika belum ada testimoni yang disetujui.
+- Isi card: avatar inisial, nama tampilan, rating bintang (1–5), teks ulasan (maks. 300 karakter), dan nama theme yang dipesan.
 
-### Card testimoni
-
-Isi satu card, urut dari atas:
-
-| Elemen | Isi |
-| :--- | :--- |
-| Profil | Avatar inisial dari nama tampilan |
-| Nama tampilan | Nama yang dipilih pelanggan pas mengisi testimoni |
-| Rating | Bintang dari pelanggan, 1 sampai 5 |
-| Ulasan | Teks ulasan dari pelanggan, tampil apa adanya, maksimal 300 karakter |
-| Theme yang dipesan | Nama theme dari order asalnya |
-
-### Aturan tampilnya
-
-- Yang tampil cuma testimoni berstatus Disetujui di dashboard admin.
-- Kalau belum ada satu pun testimoni yang disetujui, section ini tidak ditampilkan sama sekali di landing page. Tidak ada card contoh, tidak ada placeholder, tidak ada angka rating di mana pun di site.
-- Urutan tampilnya mengikuti urutan yang diatur admin di dashboard.
-- Rating di card produk dihitung dari section ini: rata-rata rating testimoni yang disetujui untuk theme itu, dibulatkan ke 0,5 terdekat, ditampilkan bareng jumlah ulasannya.
-
-### Form testimoni di halaman tracking
-
-Form ini bukan form publik. Form cuma muncul di halaman tracking pelanggan, setelah status ordernya berubah jadi Selesai dan link final sudah dikirim. Satu order cuma bisa mengisi satu testimoni.
+### Form testimoni di halaman tracking (khusus order `Selesai`)
 
 | Elemen | Teks |
 | :--- | :--- |
@@ -212,21 +173,19 @@ Form ini bukan form publik. Form cuma muncul di halaman tracking pelanggan, sete
 | Pesan setelah kirim | Makasih, testimonimu sudah masuk. Admin cek dulu, baru tampil di website setelah disetujui. |
 | Catatan ubah | Kamu masih bisa ubah rating, ulasan, dan nama tampilan selama testimonimu belum dicek admin. Setelah dicek, hubungi admin via WhatsApp kalau mau mengubahnya. |
 
-Nama tampilan terisi otomatis dari nama pelanggan di order, pelanggan boleh menggantinya sebelum kirim, misalnya jadi nama pasangan.
+---
 
 ## FAQ
 
-Header section: FAQ
-
-Lima pertanyaan, tampil sebagai accordion.
+Header section: **FAQ** (subjudul opsional singkat: `Pertanyaan yang paling sering ditanyakan sebelum pesan.`). Lima pertanyaan tampil dalam accordion animasi mulus:
 
 **Berapa lama undangannya jadi?**
 
-2x24 jam setelah data lengkap diterima dan pembayaran lunas terverifikasi.
+2x24 jam setelah data lengkap kami terima dan pembayaranmu lunas terverifikasi.
 
 **Bayarnya gimana?**
 
-Lunas 100% di awal via QRIS, pas checkout di web. Tidak ada DP, tidak ada cicilan, tidak pakai transfer bank untuk launch ini. Setelah order dibuat, selesaikan pembayaran dalam 1x24 jam, lewat dari itu order otomatis batal. Setelah bayar, upload bukti bayarnya di halaman pembayaran. Status bayar berubah jadi Lunas / Terverifikasi setelah admin cek buktinya.
+Lunas 100% di awal lewat QRIS saat checkout di web. Tidak ada DP, cicilan, atau transfer bank. Selesaikan bayar dalam 1x24 jam agar order tidak batal otomatis, lalu unggah bukti bayar di halaman pembayaran untuk verifikasi admin.
 
 **Bisa revisi berapa kali?**
 
@@ -234,63 +193,49 @@ Maksimal 2x per order.
 
 **Data apa saja yang perlu disiapkan?**
 
-Buat checkout, isi form-nya: nama pemesan, nomor WhatsApp, email, nama mempelai wanita, nama mempelai pria, dan tanggal acara. Kode promo diisi kalau ada, catatan boleh diisi kalau ada permintaan khusus. Data lengkap buat pengerjaan dikumpulkan setelah pembayaran terverifikasi.
+Saat checkout cukup isi nama pemesan, WhatsApp, email, nama kedua mempelai, dan tanggal acara (plus kode promo atau catatan bila ada). Data lengkap untuk pengerjaan seperti foto, lokasi, dan detail acara kami kumpulkan setelah pembayaran terverifikasi.
 
-**Harganya berapa, sudah termasuk apa saja?**
+**Harganya berapa dan sudah termasuk apa saja?**
 
-Rp219.000, satu harga untuk satu undangan. Sudah termasuk nama tamu personal di cover, RSVP real-time, revisi maksimal 2x, dan link undangan aktif 1 tahun sejak tanggal acara. Bayar lunas via QRIS pas checkout, pengerjaan selesai 2x24 jam setelah data lengkap. Saat ini tidak ada promo yang aktif; kalau nanti ada campaign, info promo dan kode promonya tampil di card produk dan di checkout.
+Rp219.000, satu harga untuk semua tema. Sudah termasuk nama tamu personal di sampul, RSVP real-time, revisi maksimal 2x, dan masa aktif link 1 tahun sejak tanggal acara. Pengerjaan selesai 2x24 jam setelah data lengkap. Jika ada campaign promo aktif, potongannya otomatis terlihat di kartu tema dan halaman checkout.
+
+---
 
 ## CTA akhir
 
-Section penutup sebelum footer.
-
-- Header: Siap Disambut Sebelum Datang?
-- Sub header: Pilih temamu, bayar lunas via QRIS, link jadi 2x24 jam.
-- CTA utama: Beli Sekarang
+- Header: Siap menyambut tamumu?
+- Sub header: Pilih tema, bayar lunas via QRIS, undangan siap dalam 2x24 jam.
+- CTA utama: Beli Sekarang (scroll ke `#produk`)
 - CTA kedua: Konsultasi WA
 
-| Tombol | Tujuan |
-| :--- | :--- |
-| Beli Sekarang | Masuk ke section Produk buat pilih tema, lanjut checkout dari card |
-| Konsultasi WA | Buka WhatsApp buat tanya dulu |
-
-Tombol di sini beda dari Hero. Hero ngajak lihat tema dulu, CTA akhir ngajak langsung beli, karena orang yang sampai ke bawah biasanya sudah selesai membandingkan.
+---
 
 ## Footer
 
-Footer final. Kontak lengkap cuma ada di sini. Link Kontak di navbar kanan mengarah ke footer ini.
-
 | Bagian | Isi |
 | :--- | :--- |
-| Logo dan tagline | Logo Nikahiya.id, lalu: Disambut Sebelum Datang. |
-| Link | Beranda, Produk, Cara Order, FAQ |
-| Kontak | Lihat daftar di bawah |
+| Logo dan tagline | Logo Nikahiya.id (cream), lalu: Disambut Sebelum Datang. |
+| Link navigasi | Beranda, Produk, Cara Order, FAQ |
+| Kontak (dengan ikon per kanal) | Daftar 5 kanal resmi di bawah |
 | Catatan pembayaran | Pembayaran via QRIS |
-| Baris terakhir | Copyright Nikahiya.id |
+| Copyright | © 2026 Nikahiya.id. All rights reserved. |
+| Kredit personal & pembuat | Crafted with love & coffee · by @heycahya (link ke https://instagram.com/heycahya) |
 
-Kontak, tulis persis seperti ini:
+Kontak resmi (masing-masing tampil dengan ikon & tautan aktif):
 
-- WhatsApp: 0877-2314-3269
-- Gmail: nikahiya.id@gmail.com
-- Instagram: @nikahiya.id
-- Facebook: Nikahiya ID
-- Threads: @nikahiya.id
+- WhatsApp: `0877-2314-3269`
+- Gmail: `nikahiya.id@gmail.com`
+- Instagram: `@nikahiya.id`
+- Facebook: `Nikahiya ID`
+- Threads: `@nikahiya.id`
+
+---
 
 ## Checkout, pembayaran, dan invoice
 
-Teks di bagian ini bukan copy marketing. Ini label dan pesan di alur transaksi, jadi bahasanya pendek dan jelas.
-
-Checkout dikunci 3 langkah. Indikator langkahnya tampil di semua halaman checkout, persis seperti ini:
-
-| Langkah | Label indikator |
-| :--- | :--- |
-| 1 | 1 Data |
-| 2 | 2 Bayar |
-| 3 | 3 Selesai |
+Teks transaksi ringkas dan jelas, dikunci 3 langkah: `1 Data` · `2 Bayar` · `3 Selesai`.
 
 ### Langkah 1: Data
-
-Halaman ini adalah form input data checkout. Semua kolom wajib diisi kecuali Kode Promo dan Catatan.
 
 | Elemen | Teks |
 | :--- | :--- |
@@ -311,8 +256,6 @@ Halaman ini adalah form input data checkout. Semua kolom wajib diisi kecuali Kod
 | Tombol buat order | Buat Order |
 | Catatan di bawah tombol | Bayar lunas via QRIS dalam 1x24 jam setelah order dibuat. Lewat dari itu order otomatis batal. Pengerjaan mulai setelah pembayaran terverifikasi dan data lengkap diterima. |
 
-Data mempelai lengkap buat pengerjaan dikumpulkan setelah pembayaran terverifikasi, lewat WhatsApp / form lanjutan dari admin.
-
 ### Langkah 2: Bayar
 
 | Elemen | Teks |
@@ -327,125 +270,38 @@ Data mempelai lengkap buat pengerjaan dikumpulkan setelah pembayaran terverifika
 | Pesan setelah upload | Bukti bayar kamu sudah masuk. Admin cek dulu, statusnya berubah jadi Lunas / Terverifikasi setelah cocok. |
 | Pesan order batal otomatis | Waktu bayar sudah habis, order ini otomatis dibatalkan. Hubungi admin via WhatsApp kalau kamu masih mau order. |
 
-Gambar QRIS yang tampil di halaman ini adalah file QRIS asli milik Nikahiya, dimasukkan ke folder aset project oleh Antigravity (agy), dan bisa diganti admin dari dashboard menu Pengaturan.
-
-### Langkah 3: Selesai
-
-Halaman konfirmasi setelah bukti bayar dikirim. Isinya kode order, invoice, link tracking, dan tombol konsultasi WA.
+### Langkah 3: Selesai & Halaman Tracking
 
 | Elemen | Teks |
 | :--- | :--- |
-| Header halaman | Order Diterima |
+| Header halaman Selesai | Order Diterima |
 | Penjelasan | Simpan kode order dan link tracking di bawah ini. Kamu bisa cek status order, status pembayaran, dan invoice dari link itu, tanpa perlu login. |
+| Header halaman tracking | Status Order |
 | Label kode order | Kode Order |
 | Label invoice | Invoice |
 | Label tracking | Link Tracking |
-| Tombol unduh invoice | Unduh Invoice |
-| Tombol konsultasi | Konsultasi WA |
-| Catatan status | Pengerjaan mulai setelah pembayaran terverifikasi dan data lengkap diterima. Selesai 2x24 jam setelah data lengkap, revisi maksimal 2x. |
-
-Format kode order: `NKH-[tahun]-[nomor urut 4 digit]`, contoh formatnya NKH-2027-0001. Format nomor invoice: `INV/` diikuti kode order yang sama, contoh formatnya INV/NKH-2027-0001. Keduanya dibuat otomatis oleh sistem.
-
-### Halaman tracking
-
-Satu halaman yang sama buat cek status dan invoice, dibuka dari link atau kode order unik pelanggan.
-
-| Elemen | Teks |
-| :--- | :--- |
-| Header halaman | Status Order |
 | Label status order | Status Order |
 | Label status pembayaran | Status Pembayaran |
-| Label invoice | Invoice |
+| Tombol unduh invoice | Unduh Invoice |
+| Tombol konsultasi | Konsultasi WA |
 | Pesan bukti ditolak | Bukti bayar ditolak. Upload ulang bukti bayarnya, atau hubungi admin via WhatsApp. |
-| Form testimoni | Muncul di halaman ini setelah status order jadi Selesai. Teks formnya ada di section Testimoni |
+| Catatan status | Pengerjaan mulai setelah pembayaran terverifikasi dan data lengkap diterima. Selesai 2x24 jam setelah data lengkap, revisi maksimal 2x. |
 
-### Invoice
+Format kode order: `NKH-[tahun]-[4 digit]`. Format invoice: `INV/` + kode order.
 
-Satu invoice per order. Isi invoice:
-
-Nomor Invoice, Tanggal, Nama Pelanggan, Tema, Harga, Potongan Promo, Total Bayar, Status Bayar.
-
-Invoice bisa diunduh pelanggan dari halaman tracking (PDF), dan admin membagikan link invoice yang sama lewat WhatsApp setelah pembayaran terverifikasi.
+---
 
 ## Dashboard
 
-Dashboard tidak pakai copy marketing. Yang dibutuhkan label menu, label kolom, dan label status yang konsisten, biar tidak beda istilah antara dashboard, checkout, dan invoice. Kerangka fungsinya ada di PRD, Section 6.2. Di file ini ditulis label dan teksnya.
+11 menu admin tetap konsisten: `Ringkasan`, `Order`, `Pembayaran`, `Produk`, `Promo / Campaign`, `Pelanggan`, `Invoice`, `Keuangan`, `Testimoni`, `Konten & Harga`, `Pengaturan`.
 
-Tech stack dashboard dan site: Next.js + TypeScript, database dan login admin Supabase, hosting Vercel.
+Status order: `Baru`, `Dikerjakan`, `Revisi`, `Selesai`, `Batal`.
+Status pembayaran: `Menunggu Pembayaran`, `Bukti Diunggah`, `Lunas / Terverifikasi`, `Bukti Ditolak`.
+Status testimoni: `Menunggu Persetujuan`, `Disetujui`, `Ditolak`, `Disembunyikan`.
 
-### Menu dashboard
-
-| Menu | Isi dan label utamanya |
-| :--- | :--- |
-| Ringkasan | Angka ringkas dari data asli: Order Baru, Order Dikerjakan, Order Selesai, Menunggu Verifikasi Pembayaran, Testimoni Menunggu Persetujuan. Di sini juga sumber angka achievement di landing page: jumlah order selesai dan jumlah testimoni disetujui, dihitung otomatis dari data, bukan diinput manual |
-| Order | Daftar order: Kode Order, Nama Pelanggan, Theme, Tanggal Acara, Status Order, Status Pembayaran, Batas Bayar, Total Bayar. Aksi: Lihat Detail, Ubah Status, Aktifkan Kembali Order Batal, Tambah Order Manual, Catatan Admin |
-| Pembayaran | Daftar bukti bayar yang masuk: Kode Order, Nominal, Bukti Bayar, Status Pembayaran. Aksi: Verifikasi / Lunas, Tolak Bukti |
-| Produk | Daftar theme: Nama Theme, Cover, Link Demo, Harga, Badge, Status Aktif. Aksi: Tambah Produk, Edit, Aktifkan, Nonaktifkan. Theme pertama: Azure Modern |
-| Promo / Campaign | Daftar campaign: Nama Campaign, Periode, Jenis Potongan (Nominal / Persen), Nilai Potongan, Kode Promo, Kuota, Status Aktif. Aksi: Buat Campaign, Edit, Aktifkan, Nonaktifkan. Default-nya kosong: tidak ada campaign yang aktif sampai admin membuatnya |
-| Pelanggan | Daftar pelanggan dari order: Nama, Nomor WhatsApp, Email, Theme, Status Pembelian. Aksi: Cari, Filter, Ekspor |
-| Invoice | Daftar invoice: Nomor Invoice, Kode Order, Nama Pelanggan, Total Bayar, Status Bayar. Aksi: Lihat, Unduh |
-| Keuangan | Pemasukan dari pembayaran Lunas / Terverifikasi saja: Total Pemasukan, Jumlah Transaksi, Rekap Harian / Mingguan / Bulanan. Aksi: Ekspor |
-| Testimoni | Antrean moderasi testimoni, lihat sub-section Testimoni di dashboard di bawah |
-| Konten & Harga | Harga (default Rp219.000, satu harga global untuk semua theme) dan teks dasar site: teks campaign kalau ada yang aktif, FAQ, dan teks section yang ditandai bisa diubah. Mengubah Harga di sini mengubah harga yang tampil di card produk, checkout, dan invoice untuk order berikutnya, tanpa ubah kode |
-| Pengaturan | Akun Admin, Nomor WhatsApp Konsultasi, File QRIS, dan Kontak Footer (WhatsApp, Gmail, Instagram, Facebook, Threads). Kontak Footer di sini adalah tujuan link Kontak di navbar kanan |
-
-Tidak ada menu atau kolom buat menginput angka achievement, rating, badge, atau diskon secara bebas. Achievement dihitung dari order dan testimoni asli, rating dihitung dari testimoni yang disetujui, badge diisi per produk, dan diskon cuma ada kalau ada campaign yang aktif.
-
-Status order, persis seperti di PRD:
-
-- Baru
-- Dikerjakan
-- Revisi
-- Selesai
-- Batal
-
-Status pembayaran, persis seperti di PRD:
-
-- Menunggu Pembayaran
-- Bukti Diunggah
-- Lunas / Terverifikasi
-- Bukti Ditolak
-
-Pesan buat pembayaran yang ditolak: Bukti bayar ditolak. Pelanggan diminta upload ulang, atau hubungi admin via WhatsApp.
-
-Broadcast ke database pelanggan dilakukan manual lewat WhatsApp dari daftar yang diekspor dari menu Pelanggan. Tidak ada pengiriman broadcast dari dalam dashboard.
-
-### Testimoni di dashboard
-
-Label status moderasi testimoni:
-
-- Menunggu Persetujuan
-- Disetujui
-- Ditolak
-- Disembunyikan
-
-Label aksi admin buat tiap testimoni:
-
-- Setujui
-- Tolak
-- Sembunyikan
-- Tampilkan Lagi
-- Atur Urutan
-- Hapus
-- Lihat Order
-
-Di daftar testimoni, tiap baris menampilkan rating, ulasan, nama tampilan, nama pelanggan dan kode order asalnya, theme yang dipesan, dan tanggal order selesai. Di menu Testimoni ada penanda jumlah yang Menunggu Persetujuan.
-
-Dua aturan yang tampil sebagai catatan di halaman moderasi, biar tidak kelewat pas dashboard dipakai:
-
-- Admin tidak bisa mengedit rating atau teks ulasan pelanggan. Pilihannya cuma menyetujui apa adanya, menolak, atau menyembunyikan.
-- Admin tidak bisa membuat testimoni manual. Semua testimoni harus datang dari pelanggan yang ordernya sudah Selesai.
+---
 
 ## Pesan WhatsApp untuk konsultasi
 
-Tombol Konsultasi WA membuka WhatsApp dengan pesan awal yang sudah terisi. Pesan awalnya menyebut tema yang sedang dibuka, biar admin langsung tahu konteksnya.
-
-Template pesan awal:
-
-> Halo kak, aku mau konsultasi dulu soal tema [nama tema] di Nikahiya.id.
-
-Bagian `[nama tema]` diisi otomatis dari produk yang dibuka. Kalau tombolnya diklik dari Hero atau CTA akhir, yang belum membuka produk apa pun, bagian itu diganti jadi:
-
-> Halo kak, aku mau konsultasi dulu soal undangan digital di Nikahiya.id.
-
-Balasan admin ke pelanggan tidak diatur di file ini. Itu urusan template WhatsApp order yang sudah ada terpisah.
+- Dari kartu tema: `Halo kak, aku mau konsultasi dulu soal tema [nama tema] di Nikahiya.id.`
+- Umum (Hero / Cara Order / CTA Akhir / Footer): `Halo kak, aku mau konsultasi dulu soal undangan digital di Nikahiya.id.`

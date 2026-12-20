@@ -3,7 +3,6 @@ import { FaqSection } from "@/components/landing/FaqSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowToOrderSection } from "@/components/landing/HowToOrderSection";
-import { IntroSection } from "@/components/landing/IntroSection";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { WhyNikahiyaSection } from "@/components/landing/WhyNikahiyaSection";
 import { getLandingPageData } from "@/lib/services/landing";
@@ -19,7 +18,6 @@ export default async function HomePage() {
         copy={data.landingCopy}
         whatsappNumber={data.nomorWhatsAppOrder}
       />
-      <IntroSection introText={data.landingCopy.introText} />
       <WhyNikahiyaSection hargaNormal={data.hargaNormal} />
       <CatalogSection
         templates={data.templates}

@@ -1,3 +1,9 @@
+import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import {
+  RevealSection,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/ui/RevealSection";
 import { buildWhatsAppUrl } from "@/config/site";
 
 interface HowToOrderSectionProps {
@@ -7,26 +13,31 @@ interface HowToOrderSectionProps {
 const ORDER_STEPS = [
   {
     number: "01",
+    icon: "palette",
     title: "Pilih tema",
-    description: "Buka Produk, klik Preview buat cek demonya.",
+    description:
+      "Buka katalog dan klik Preview untuk mencoba demo aslinya.",
   },
   {
     number: "02",
-    title: "Checkout dan bayar",
+    icon: "qr_code_2",
+    title: "Checkout & bayar QRIS",
     description:
-      "Isi data di web, bayar lunas via QRIS dalam 1x24 jam. Tidak ada DP.",
+      "Isi data singkat lalu bayar lunas via QRIS dalam 1x24 jam. Tanpa DP.",
   },
   {
     number: "03",
-    title: "Kirim data dan revisi",
+    icon: "edit_note",
+    title: "Kirim data & revisi",
     description:
-      "Kirim data lengkap setelah bayar terverifikasi. Revisi maksimal 2x.",
+      "Setelah pembayaran terverifikasi, kirim data acaramu. Tersedia hingga 2x revisi.",
   },
   {
     number: "04",
-    title: "Link jadi",
+    icon: "celebration",
+    title: "Link siap dibagikan",
     description:
-      "Undangan selesai 2x24 jam setelah data lengkap diterima. Link final dikirim ke kamu, aktif 1 tahun sejak tanggal acara.",
+      "Selesai 2x24 jam setelah data lengkap. Link final aktif 1 tahun sejak tanggal acara.",
   },
 ] as const;
 
@@ -36,10 +47,10 @@ export function HowToOrderSection({ whatsappNumber }: HowToOrderSectionProps) {
   return (
     <section
       id="cara-order"
-      className="bg-[var(--color-canvas)] py-14 md:py-[88px]"
+      className="bg-[var(--color-canvas)] py-14 md:py-24"
     >
       <div className="container-page">
-        <div className="max-w-xl">
+        <RevealSection className="max-w-xl">
           <h2
             className="font-[family-name:var(--font-display)] font-bold text-[var(--color-ink)]"
             style={{
@@ -51,61 +62,70 @@ export function HowToOrderSection({ whatsappNumber }: HowToOrderSectionProps) {
             Cara Order
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[var(--color-body)] md:text-[16px]">
-            Empat langkah. Ordernya di web, konsultasinya tetap bisa di WA.
+            Empat langkah singkat. Checkout langsung di web, konsultasi kapan
+            saja lewat WA.
           </p>
-        </div>
+        </RevealSection>
 
-        <ol className="relative mt-9 grid grid-cols-1 gap-7 lg:mt-11 lg:grid-cols-4 lg:gap-8">
-          {ORDER_STEPS.map((step, index) => {
-            const hasNext = index < ORDER_STEPS.length - 1;
-            return (
-              <li
-                key={step.number}
-                className="relative flex items-start gap-4 lg:flex-col lg:gap-0"
-              >
-                {hasNext ? (
-                  <>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-7 left-[19px] top-10 w-px bg-[var(--color-hairline)] lg:hidden"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-8 left-10 top-5 hidden h-px bg-[var(--color-hairline)] lg:block"
-                    />
-                  </>
-                ) : null}
-                <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] tabular-nums font-[family-name:var(--font-mono)] text-[13px] font-semibold text-[var(--color-primary)]">
-                  {step.number}
-                </span>
-                <div className="pt-0.5 lg:pt-5">
-                  <h3 className="font-[family-name:var(--font-display)] text-[16px] font-semibold leading-[1.35] text-[var(--color-ink)]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--color-body)]">
-                    {step.description}
-                  </p>
+        <StaggerContainer
+          as="ol"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4"
+        >
+          {ORDER_STEPS.map((step, index) => (
+            <StaggerItem as="li" key={step.number} className="relative h-full">
+              <div className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--color-accent-clay)] hover:bg-[var(--color-canvas)] hover:shadow-[var(--shadow-md)]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-[var(--color-primary)] shadow-[var(--shadow-xs)] transition-colors group-hover:border-[var(--color-primary)]/30 group-hover:bg-[var(--color-primary-soft)]">
+                    <MaterialIcon name={step.icon} className="text-[22px]" />
+                  </span>
+                  <span className="rounded-[var(--radius-pill)] bg-[var(--color-surface-card)] px-2.5 py-1 tabular-nums font-[family-name:var(--font-mono)] text-[12px] font-semibold text-[var(--color-ink)]">
+                    Langkah {step.number}
+                  </span>
                 </div>
-              </li>
-            );
-          })}
-        </ol>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-card)] p-5 sm:flex-row sm:items-center sm:px-6">
-          <p className="max-w-2xl text-[14px] leading-[1.6] text-[var(--color-body)]">
-            Mau tanya dulu sebelum checkout juga bisa. Klik Konsultasi WA,
-            ngobrol dulu, ordernya tetap diarahkan ke checkout web biar tercatat
-            rapi.
-          </p>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary w-full shrink-0 sm:w-auto"
-          >
-            Konsultasi WA
-          </a>
-        </div>
+                <h3 className="mt-5 font-[family-name:var(--font-display)] text-[16px] font-semibold leading-[1.35] text-[var(--color-ink)] lg:text-[17px]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[var(--color-body)]">
+                  {step.description}
+                </p>
+              </div>
+
+              {index < ORDER_STEPS.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-3.5 top-10 z-10 hidden h-7 w-7 items-center justify-center rounded-full border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-[var(--color-muted)] shadow-[var(--shadow-xs)] lg:inline-flex"
+                >
+                  <MaterialIcon name="chevron_right" className="text-[18px]" />
+                </span>
+              ) : null}
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+
+        <RevealSection delay={0.1}>
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-5 sm:flex-row sm:items-center sm:px-6">
+            <div className="flex items-start gap-3 sm:items-center">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                <MaterialIcon name="chat" className="text-[20px]" />
+              </span>
+              <p className="max-w-2xl text-[14px] leading-[1.6] text-[var(--color-body)]">
+                Masih ingin tanya-tanya dulu? Chat lewat WhatsApp sebelum
+                checkout, nanti tetap kami arahkan ke order web biar rapi.
+              </p>
+            </div>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary w-full shrink-0 sm:w-auto"
+            >
+              <span>Konsultasi WA</span>
+              <span className="sr-only"> (membuka tab baru)</span>
+              <MaterialIcon name="open_in_new" className="text-[16px]" />
+            </a>
+          </div>
+        </RevealSection>
       </div>
     </section>
   );
