@@ -17,7 +17,7 @@ export function TestimonialsSection({
   return (
     <section
       id="testimoni"
-      className="border-t border-[var(--color-hairline-soft)] bg-[var(--color-canvas)] py-14 md:py-[88px]"
+      className="border-t border-[var(--color-hairline)] bg-[var(--color-surface-soft)] py-14 md:py-[88px]"
     >
       <div className="container-page">
         <h2
@@ -35,12 +35,12 @@ export function TestimonialsSection({
           {testimonials.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-6"
+              className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6"
             >
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-card)] font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-primary)]"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-hairline)] bg-[var(--color-surface-card)] font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-primary)]"
                 >
                   {getInitials(item.namaTampilan)}
                 </span>
@@ -75,11 +75,11 @@ export function TestimonialsSection({
                 ))}
               </div>
 
-              <p className="mt-3 text-[14px] leading-[1.6] text-[var(--color-body)] md:text-[15px]">
+              <p className="mt-3 text-[14px] leading-[1.65] text-[var(--color-body)] md:text-[15px]">
                 {item.ulasan}
               </p>
 
-              <p className="mt-auto pt-4 text-[13px] font-medium text-[var(--color-muted)]">
+              <p className="mt-auto border-t border-[var(--color-hairline-soft)] pt-3.5 text-[13px] font-medium text-[var(--color-muted)]">
                 Theme: {item.templateNama}
               </p>
             </article>

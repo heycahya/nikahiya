@@ -32,7 +32,7 @@ export function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProps) {
   return (
     <div
       id="mobile-nav-drawer"
-      className="border-t border-[var(--color-hairline)] bg-[var(--color-canvas)] md:hidden"
+      className="border-t border-[var(--color-hairline)] bg-[var(--color-surface-soft)] shadow-[var(--shadow-ambient)] md:hidden"
     >
       <nav aria-label="Menu navigasi mobile" className="container-page py-3">
         <ul className="flex flex-col gap-1">

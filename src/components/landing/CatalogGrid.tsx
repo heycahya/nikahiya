@@ -11,12 +11,14 @@ interface CatalogGridProps {
   readonly templates: readonly CatalogTemplateItem[];
   readonly hargaNormal: number;
   readonly activeCampaign: ActivePublicCampaign | null;
+  readonly compactWrapper?: boolean;
 }
 
 export function CatalogGrid({
   templates,
   hargaNormal,
   activeCampaign,
+  compactWrapper = false,
 }: CatalogGridProps) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PRODUCTS);
 
@@ -30,10 +32,16 @@ export function CatalogGrid({
 
   const visibleTemplates = templates.slice(0, visibleCount);
   const hasMore = templates.length > visibleCount;
+  const gridClass =
+    templates.length === 1
+      ? "grid grid-cols-1 gap-6"
+      : templates.length === 2
+        ? "grid grid-cols-1 gap-6 md:grid-cols-2"
+        : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <div className="mt-8">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className={compactWrapper ? "" : "mt-8"}>
+      <div className={gridClass}>
         {visibleTemplates.map((template) => (
           <ProductCard
             key={template.id}
