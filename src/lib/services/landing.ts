@@ -235,7 +235,7 @@ function mapApprovedTestimonials(
   }));
 }
 
-async function fetchActiveCampaign(
+export async function fetchActiveCampaign(
   campaignId: string | null,
   hargaNormal: number,
 ): Promise<ActivePublicCampaign | null> {

@@ -7,7 +7,7 @@ Situs utama **Nikahiya.id** — landing page, katalog template undangan digital,
 - **Domain target:** `nikahiya.my.id` (belum disambungkan)
 - **Tech stack:** Next.js (App Router) + TypeScript, Tailwind CSS v4, Supabase (Postgres, Auth, Storage), Vercel (deploy dari branch `main`)
 - **Repositori:** `heycahya/nikahiya` (`main`)
-- **Status saat ini:** Fase 1 — Slice 3 (Landing Page & Katalog Template Supabase-Backed, Mobile-First 360px)
+- **Status saat ini:** Fase 1 — Slice 4 (Checkout 3 Langkah, QRIS Manual, Tracking Order, Invoice PDF & Testimoni)
 
 ## Menjalankan Secara Lokal
 
@@ -51,14 +51,16 @@ npm run build
   - `README.md` — panduan setup migrasi dan akun admin tunggal di Supabase
 - **`src/`:**
   - `middleware.ts` — proteksi route `/admin/*` via sesi Supabase Auth SSR
-  - `app/` — `layout.tsx`, `globals.css`, `page.tsx`, `admin/login/`, `admin/page.tsx`
+  - `app/` — `layout.tsx`, `globals.css`, `page.tsx`, `checkout/` (3 langkah), `order/[kode]/`, `api/`, `admin/login/`, `admin/page.tsx`
   - `components/layout/` — `Navbar.tsx`, `MobileNavDrawer.tsx`, `Footer.tsx`, beserta unit tests
   - `components/landing/` — Hero, Intro, Kenapa Nikahiya, Katalog/Card, Cara Order, Testimoni, FAQ Accordion, CTA Akhir, beserta unit tests
+  - `components/checkout/` — Stepper 3 langkah, form checkout + promo, countdown `1×24 jam`, kartu QRIS + upload bukti, konfirmasi order, beserta unit tests
+  - `components/order/` — status pills, halaman tracking + invoice + testimoni order `Selesai`, beserta unit tests
   - `config/site.ts` — Konstanta brand, link navigasi, 5 kontak resmi, dan helper WhatsApp
-  - `lib/domain/` — perhitungan harga, promo, kode order, invoice, dan schema validasi Zod
-  - `lib/supabase/` — env guard, client browser/server/`server-only` admin, storage helper
+  - `lib/domain/` — perhitungan harga, promo, kode order, invoice, inisial avatar, dan schema validasi Zod
+  - `lib/supabase/` — env guard, client browser/server/`server-only` admin, storage helper (termasuk validasi magic bytes)
   - `lib/auth/admin.ts` — verifikasi admin tunggal terhadap tabel `admin_users`
-  - `lib/services/` — pembacaan settings, katalog aktif + rating, landing data loader, pembuatan order & tracking
+  - `lib/services/` — pembacaan settings, katalog aktif + rating, landing data loader, checkout/order/upload/testimoni, dan generator Invoice PDF
   - `types/` — tipe domain & interface row database
   - `styles/tokens.css` — Seluruh design tokens dari `.agents/docs/design.md`
   - `test/setup.ts` — Konfigurasi Vitest + Testing Library

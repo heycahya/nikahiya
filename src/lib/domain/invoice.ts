@@ -74,3 +74,29 @@ export function buildTrackingPath(
 ): string {
   return `/order/${encodeURIComponent(kodeOrder)}?token=${encodeURIComponent(trackingToken)}`;
 }
+
+export function buildCheckoutPaymentPath(
+  kodeOrder: string,
+  trackingToken: string,
+): string {
+  return `/checkout/bayar/${encodeURIComponent(kodeOrder)}?token=${encodeURIComponent(trackingToken)}`;
+}
+
+export function buildCheckoutCompletePath(
+  kodeOrder: string,
+  trackingToken: string,
+): string {
+  return `/checkout/selesai/${encodeURIComponent(kodeOrder)}?token=${encodeURIComponent(trackingToken)}`;
+}
+
+export function buildInvoicePdfFilename(kodeOrder: string): string {
+  const safeCode = kodeOrder.replace(/[^A-Za-z0-9-]/g, "");
+  return `INV-${safeCode}.pdf`;
+}
+
+export function buildInvoicePdfPath(
+  kodeOrder: string,
+  trackingToken: string,
+): string {
+  return `/api/orders/${encodeURIComponent(kodeOrder)}/invoice.pdf?token=${encodeURIComponent(trackingToken)}`;
+}
