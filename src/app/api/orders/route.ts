@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { buildCheckoutPaymentPath } from "@/lib/domain/invoice";
 import { hasForbiddenCheckoutGiftField } from "@/lib/domain/order";
 import {
+  enforceRateLimit,
+  PUBLIC_RATE_LIMITS,
+} from "@/lib/security/rate-limit";
+import {
   createOrderFromCheckout,
   OrderServiceError,
 } from "@/lib/services/orders";
@@ -9,6 +13,12 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const rateLimitResponse = enforceRateLimit(
+    request,
+    PUBLIC_RATE_LIMITS.createOrder,
+  );
+  if (rateLimitResponse) return rateLimitResponse;
+
   let body: unknown;
   try {
     body = await request.json();

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { buildCheckoutCompletePath } from "@/lib/domain/invoice";
 import {
+  enforceRateLimit,
+  PUBLIC_RATE_LIMITS,
+} from "@/lib/security/rate-limit";
+import {
   OrderServiceError,
   submitPaymentProofForOrder,
 } from "@/lib/services/orders";
@@ -11,6 +15,12 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ kode: string }> },
 ) {
+  const rateLimitResponse = enforceRateLimit(
+    request,
+    PUBLIC_RATE_LIMITS.paymentProof,
+  );
+  if (rateLimitResponse) return rateLimitResponse;
+
   const { kode } = await context.params;
   let formData: FormData;
   try {

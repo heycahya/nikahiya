@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import {
+  enforceRateLimit,
+  PUBLIC_RATE_LIMITS,
+} from "@/lib/security/rate-limit";
+import {
   saveOrderSupplementaryDetails,
   OrderServiceError,
 } from "@/lib/services/orders";
@@ -12,6 +16,12 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ kode: string }> },
 ) {
+  const rateLimitResponse = enforceRateLimit(
+    request,
+    PUBLIC_RATE_LIMITS.orderDetails,
+  );
+  if (rateLimitResponse) return rateLimitResponse;
+
   const { kode } = await context.params;
   let kodeOrder: string;
   try {

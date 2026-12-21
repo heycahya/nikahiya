@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
+  enforceRateLimit,
+  PUBLIC_RATE_LIMITS,
+} from "@/lib/security/rate-limit";
+import {
   OrderServiceError,
   submitCustomerTestimonialForOrder,
 } from "@/lib/services/orders";
@@ -18,6 +22,12 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ kode: string }> },
 ) {
+  const rateLimitResponse = enforceRateLimit(
+    request,
+    PUBLIC_RATE_LIMITS.testimonial,
+  );
+  if (rateLimitResponse) return rateLimitResponse;
+
   const { kode } = await context.params;
   let body: unknown;
   try {
