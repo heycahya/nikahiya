@@ -211,6 +211,32 @@ export const adminPasswordSchema = z
     message: "Konfirmasi kata sandi tidak cocok",
   });
 
+export const adminMediaPartnerCreateSchema = z.object({
+  nama: z.string().trim().min(1, "Nama partner wajib diisi").max(100),
+  logoUrl: safeAssetOrHttpUrlSchema,
+  linkUrl: z
+    .string()
+    .trim()
+    .nullable()
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : null))
+    .refine(
+      (v) => v === null || isSafeHttpUrl(v),
+      "Link partner harus diawali http:// atau https://",
+    ),
+  kategori: z
+    .string()
+    .trim()
+    .max(40)
+    .nullable()
+    .optional()
+    .transform((v) => (v && v.length > 0 ? v : null)),
+  urutanTampil: z.number().int().min(0).max(9999).default(0),
+  statusAktif: z.boolean().default(true),
+});
+
+export const adminMediaPartnerPatchSchema = adminMediaPartnerCreateSchema.partial();
+
 export const ADMIN_UPLOAD_RULES = {
   "template-covers": {
     maxBytes: 2 * 1024 * 1024,

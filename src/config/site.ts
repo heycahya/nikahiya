@@ -32,6 +32,16 @@ export const SITE_ASSETS = {
   logoSymbolTerracotta:
     "/assets/logo/symbol/nikahiya-logo-terracotta-no-bg.svg",
   heroMockupAzure: "/assets/images/hero-mockup-azure-modern.webp",
+  heroMockupDualAzure: "/assets/images/hero-mockup-dual-azure-modern.webp",
+  heroCoupleBride: "/assets/images/hero-couple-bride.webp",
+  heroCoupleGroom: "/assets/images/hero-couple-groom.webp",
+  ctaCouple1: "/assets/images/cta-couple-1.webp",
+  ctaCouple2: "/assets/images/cta-couple-2.webp",
+  ctaCouple3: "/assets/images/cta-couple-3.webp",
+  ctaCouple4: "/assets/images/cta-couple-4.webp",
+  ctaCouple3d: "/assets/images/cta-couple-3d.webp",
+  minkaHero: "/assets/mascot/minka-pose-1-hero-bg.webp",
+  minkaCta: "/assets/mascot/minka-pose-2-cta-bg.webp",
   coverAzureModern: "/assets/images/cover-azure-modern.webp",
   ogImage: "/assets/images/og-social-card.png",
   qrisImage: "/assets/images/qris-nikahiya.jpg",
@@ -110,7 +120,7 @@ export const FOOTER_CONTACTS: readonly FooterContactItem[] = [
 ] as const;
 
 export const FOOTER_PAYMENT_NOTE = "Pembayaran via QRIS";
-export const FOOTER_COPYRIGHT = "© 2026 Nikahiya.id. All rights reserved.";
+export const FOOTER_COPYRIGHT = "© 2026 Nikahiya.id";
 export const FOOTER_CREDIT_TEXT = "Crafted with love & coffee";
 export const FOOTER_MAKER = {
   label: "@heycahya",

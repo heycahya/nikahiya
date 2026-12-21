@@ -24,10 +24,10 @@ describe("Footer", () => {
     );
 
     expect(screen.getByText("Disambut Sebelum Datang.")).toBeInTheDocument();
-    expect(screen.getByText("Pembayaran via QRIS")).toBeInTheDocument();
     expect(
-      screen.getByText("© 2026 Nikahiya.id. All rights reserved."),
-    ).toBeInTheDocument();
+      screen.queryByText("Pembayaran via QRIS"),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("© 2026 Nikahiya.id")).toBeInTheDocument();
     expect(screen.getByText(/Crafted with love & coffee/i)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "@heycahya (membuka tab baru)" }),

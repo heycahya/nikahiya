@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -18,10 +18,10 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -93,7 +93,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,7 +106,7 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_downward,arrow_forward,arrow_upward,celebration,chat,check_circle,chevron_right,close,design_services,edit,edit_note,event_available,expand_more,help,home,link,mail,menu,open_in_new,palette,person,qr_code_2,receipt_long,route,schedule,star,style,task_alt,verified,waving_hand&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_downward,arrow_forward,arrow_upward,celebration,chat,check_circle,chevron_left,chevron_right,close,design_services,edit,edit_note,event_available,expand_more,help,home,link,mail,menu,open_in_new,palette,person,qr_code_2,receipt_long,route,schedule,star,style,task_alt,verified,waving_hand&display=swap"
         />
       </head>
       <body className="flex min-h-dvh flex-col bg-[var(--color-canvas)] text-[var(--color-body)]">

@@ -1,12 +1,17 @@
+"use client";
+
+import { motion } from "motion/react";
+import Image from "next/image";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { RevealSection } from "@/components/ui/RevealSection";
-import { buildWhatsAppUrl } from "@/config/site";
+import { buildWhatsAppUrl, SITE_ASSETS } from "@/config/site";
 import type { LandingCopy } from "@/lib/services/landing";
 
 interface FinalCtaSectionProps {
   readonly copy: LandingCopy;
   readonly whatsappNumber: string;
 }
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function FinalCtaSection({
   copy,
@@ -15,70 +20,91 @@ export function FinalCtaSection({
   const waHref = buildWhatsAppUrl(undefined, whatsappNumber);
 
   return (
-    <section className="bg-[var(--color-canvas)] py-14 md:py-24">
+    <section className="bg-[var(--color-canvas)] py-16 md:py-24">
       <div className="container-page">
-        <RevealSection>
-          <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#A3381E] via-[#942F18] to-[#772411] px-6 py-12 text-center text-[var(--color-on-primary)] shadow-[var(--shadow-lg)] sm:px-10 md:rounded-[28px] md:px-14 md:py-16">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-3 rounded-[18px] border border-white/15 md:rounded-[20px]"
-            />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="relative overflow-hidden rounded-[28px] border border-[#F0DCC9] bg-[#FEECDE] shadow-[var(--shadow-lg)]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/45 blur-3xl"
+          />
 
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 240 240"
-              fill="none"
-              className="pointer-events-none absolute -bottom-16 left-1/2 h-56 w-56 -translate-x-1/2 text-white opacity-[0.08]"
-            >
-              <path
-                d="M36 220V116C36 62 73.6 20 120 20C166.4 20 204 62 204 116V220"
-                stroke="currentColor"
-                strokeWidth="8"
-              />
-              <path
-                d="M64 220V122C64 84 89.1 54 120 54C150.9 54 176 84 176 122V220"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-            </svg>
+          <div className="grid grid-cols-1 items-end md:grid-cols-12 md:items-stretch">
+            <div className="order-2 flex items-end justify-center px-3 pt-4 md:order-1 md:col-span-6 md:px-4 md:pt-8 lg:px-8">
+              <div className="relative w-full max-w-[490px]">
+                <Image
+                  src={SITE_ASSETS.ctaCouple3d}
+                  alt="Ilustrasi 3D pasangan pengantin Nikahiya melambai dan menunjuk"
+                  width={1672}
+                  height={1280}
+                  sizes="(min-width: 1024px) 490px, (min-width: 768px) 46vw, 92vw"
+                  unoptimized
+                  className="block h-auto w-full object-contain object-bottom"
+                />
+              </div>
+            </div>
 
-            <div className="relative z-10">
+            <div className="relative z-10 order-1 flex flex-col items-center justify-center px-6 pt-10 text-center sm:px-10 md:order-2 md:col-span-6 md:items-start md:py-14 md:pl-4 md:pr-12 md:text-left lg:py-16 lg:pr-16">
+              <Image
+                src={SITE_ASSETS.logoHorizontalTerracotta}
+                alt="Nikahiya.id"
+                width={118}
+                height={36}
+                className="h-8 w-auto"
+              />
+
               <h2
-                className="mx-auto max-w-[18ch] font-[family-name:var(--font-display)] font-bold text-white"
+                className="mt-5 max-w-[14ch] font-[family-name:var(--font-display)] font-bold text-[var(--color-ink)]"
                 style={{
-                  fontSize: "var(--text-display-lg-size)",
-                  lineHeight: "var(--text-display-lg-leading)",
-                  letterSpacing: "var(--text-display-lg-tracking)",
+                  fontSize: "clamp(1.9rem, 3.4vw, 2.65rem)",
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.025em",
                 }}
               >
                 {copy.ctaEndTitle}
               </h2>
-              <p className="mx-auto mt-3.5 max-w-[46ch] text-[15px] leading-[1.6] text-white/90 md:text-[16px]">
-                {copy.ctaEndSubtitle}
+
+              <p className="mt-3.5 max-w-[38ch] text-[16px] leading-[1.65] text-[var(--color-body)]">
+                Wujudkan undangan digital yang hangat dan rapi untuk setiap tamu
+                yang hadir di hari bahagiamu.
               </p>
 
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-                <a
+              <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap md:justify-start">
+                <motion.a
                   href="#produk"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold leading-none text-[var(--color-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--color-surface-soft)] active:scale-[0.985] focus-visible:outline-white focus-visible:shadow-[0_0_0_4px_rgba(255,255,255,0.28)]"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-7 font-[family-name:var(--font-display)] text-[15px] font-semibold text-white shadow-[0_14px_26px_-10px_rgba(163,56,30,0.44)] transition-colors hover:bg-[var(--color-primary-active)] sm:w-auto"
                 >
-                  <span>Beli Sekarang</span>
-                  <MaterialIcon name="arrow_upward" className="text-[17px]" />
-                </a>
-                <a
+                  <span>Pilih Tema Sekarang</span>
+                  <MaterialIcon name="arrow_forward" className="text-[18px]" />
+                </motion.a>
+                <motion.a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-white/75 bg-[#5F1C0D]/80 px-6 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold leading-none text-white backdrop-blur-xs transition-all hover:border-white hover:bg-[#4B150A] active:scale-[0.985] focus-visible:outline-white focus-visible:shadow-[0_0_0_4px_rgba(255,255,255,0.28)]"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-[#8C857D] bg-white/90 px-7 font-[family-name:var(--font-display)] text-[15px] font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-primary)] hover:bg-white sm:w-auto"
                 >
-                  <MaterialIcon name="chat" className="text-[17px]" />
+                  <MaterialIcon
+                    name="chat"
+                    className="text-[18px] text-[var(--color-primary)]"
+                  />
                   <span>Konsultasi WA</span>
                   <span className="sr-only"> (membuka tab baru)</span>
-                </a>
+                </motion.a>
               </div>
             </div>
           </div>
-        </RevealSection>
+        </motion.div>
       </div>
     </section>
   );

@@ -16,6 +16,7 @@ export const ADMIN_MENU_ITEMS = [
   { href: "/admin/invoice", label: "Invoice", badgeKey: null },
   { href: "/admin/keuangan", label: "Keuangan", badgeKey: null },
   { href: "/admin/testimoni", label: "Testimoni", badgeKey: "pendingTestimonials" },
+  { href: "/admin/partner", label: "Media Partner", badgeKey: null },
   { href: "/admin/konten", label: "Konten & Harga", badgeKey: null },
   { href: "/admin/pengaturan", label: "Pengaturan", badgeKey: null },
 ] as const;

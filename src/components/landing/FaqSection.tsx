@@ -16,7 +16,7 @@ export function FaqSection({ items }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="border-t border-[var(--color-hairline)] bg-[var(--color-surface-soft)] py-14 md:py-24"
+      className="border-t border-[var(--color-hairline)] bg-gradient-to-b from-[var(--color-surface-peach)]/45 to-[var(--color-surface-soft)] py-14 md:py-24"
     >
       <div className="container-page">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">

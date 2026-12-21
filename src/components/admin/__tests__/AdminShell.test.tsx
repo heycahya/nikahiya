@@ -11,8 +11,8 @@ vi.mock("@/app/admin/login/actions", () => ({
 }));
 
 describe("AdminShell", () => {
-  it("renders all 11 official menus in exact PRD order with queue badges", () => {
-    expect(ADMIN_MENU_ITEMS).toHaveLength(11);
+  it("renders all 12 official menus in order with queue badges", () => {
+    expect(ADMIN_MENU_ITEMS).toHaveLength(12);
     render(
       <AdminShell
         adminEmail="admin@nikahiya.id"
@@ -33,6 +33,7 @@ describe("AdminShell", () => {
       "Invoice",
       "Keuangan",
       "Testimoni",
+      "Media Partner",
       "Konten & Harga",
       "Pengaturan",
     ]);

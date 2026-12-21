@@ -127,6 +127,72 @@ export function normalizeWhatsAppNumber(input: string): string {
   return normalized;
 }
 
+function isOptionalSafeUrl(value: string): boolean {
+  if (value.trim().length === 0) return true;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+const optionalShortText = (max = 120) =>
+  z.string().trim().max(max).optional().default("");
+
+const optionalSafeUrlSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .optional()
+  .default("")
+  .refine(isOptionalSafeUrl, "Link harus diawali http:// atau https://");
+
+export const detailMempelaiAcaraSchema = z.object({
+  namaOrangTuaWanita: optionalShortText(180),
+  anakKeWanita: optionalShortText(60),
+  igWanita: optionalShortText(80),
+  namaOrangTuaPria: optionalShortText(180),
+  anakKePria: optionalShortText(60),
+  igPria: optionalShortText(80),
+  detailAkad: optionalShortText(400),
+  mapsAkadUrl: optionalSafeUrlSchema,
+  detailResepsi: optionalShortText(400),
+  mapsResepsiUrl: optionalSafeUrlSchema,
+  linkFoto: optionalSafeUrlSchema,
+  linkMusik: optionalSafeUrlSchema,
+});
+
+export type DetailMempelaiAcara = z.infer<typeof detailMempelaiAcaraSchema>;
+
+export const amplopDigitalItemSchema = z.object({
+  penyedia: z.string().trim().min(1, "Nama bank / e-wallet wajib diisi").max(60),
+  nomorTujuan: z.string().trim().min(4, "Nomor tujuan wajib diisi").max(60),
+  atasNama: z.string().trim().min(1, "Atas nama wajib diisi").max(120),
+});
+
+export const amplopDigitalTamuSchema = z.object({
+  daftarAkun: z.array(amplopDigitalItemSchema).max(5).default([]),
+  alamatKadoFisik: optionalShortText(400),
+});
+
+export type AmplopDigitalTamu = z.infer<typeof amplopDigitalTamuSchema>;
+
+export const FORBIDDEN_CHECKOUT_GIFT_KEYS = [
+  "amplopDigital",
+  "amplopDigitalTamu",
+  "amplop_digital_tamu",
+  "digitalGift",
+  "rekening",
+  "rekeningTamu",
+] as const;
+
+export function hasForbiddenCheckoutGiftField(rawInput: unknown): boolean {
+  if (!rawInput || typeof rawInput !== "object") return false;
+  const record = rawInput as Record<string, unknown>;
+  return FORBIDDEN_CHECKOUT_GIFT_KEYS.some((key) => key in record);
+}
+
 export const checkoutInputSchema = z.object({
   namaPemesan: z
     .string()
@@ -148,13 +214,23 @@ export const checkoutInputSchema = z.object({
   namaMempelaiWanita: z
     .string()
     .trim()
-    .min(1, "Nama Mempelai Wanita wajib diisi")
+    .min(1, "Nama lengkap Mempelai Wanita wajib diisi")
     .max(120, "Nama Mempelai Wanita terlalu panjang"),
+  namaPanggilanWanita: z
+    .string()
+    .trim()
+    .min(1, "Nama panggilan Mempelai Wanita wajib diisi")
+    .max(60, "Nama panggilan Mempelai Wanita terlalu panjang"),
   namaMempelaiPria: z
     .string()
     .trim()
-    .min(1, "Nama Mempelai Pria wajib diisi")
+    .min(1, "Nama lengkap Mempelai Pria wajib diisi")
     .max(120, "Nama Mempelai Pria terlalu panjang"),
+  namaPanggilanPria: z
+    .string()
+    .trim()
+    .min(1, "Nama panggilan Mempelai Pria wajib diisi")
+    .max(60, "Nama panggilan Mempelai Pria terlalu panjang"),
   tanggalAcara: z
     .string()
     .trim()
@@ -162,6 +238,21 @@ export const checkoutInputSchema = z.object({
       (value) => parseIsoDate(value) !== null,
       "Tanggal Acara tidak valid",
     ),
+  jamAcara: z
+    .string()
+    .trim()
+    .min(1, "Jam acara wajib diisi")
+    .max(80, "Jam acara terlalu panjang"),
+  namaLokasi: z
+    .string()
+    .trim()
+    .min(1, "Nama lokasi acara wajib diisi")
+    .max(160, "Nama lokasi terlalu panjang"),
+  kotaAcara: z
+    .string()
+    .trim()
+    .min(1, "Kota acara wajib diisi")
+    .max(80, "Kota acara terlalu panjang"),
   templateSlug: z
     .string()
     .trim()
@@ -177,6 +268,25 @@ export const checkoutInputSchema = z.object({
     .trim()
     .max(1000, "Catatan terlalu panjang")
     .default(""),
+  detailMempelaiAcara: detailMempelaiAcaraSchema.optional(),
+});
+
+export const orderSupplementaryDetailsSchema = z.object({
+  detailMempelaiAcara: detailMempelaiAcaraSchema.default({
+    namaOrangTuaWanita: "",
+    anakKeWanita: "",
+    igWanita: "",
+    namaOrangTuaPria: "",
+    anakKePria: "",
+    igPria: "",
+    detailAkad: "",
+    mapsAkadUrl: "",
+    detailResepsi: "",
+    mapsResepsiUrl: "",
+    linkFoto: "",
+    linkMusik: "",
+  }),
+  amplopDigitalTamu: amplopDigitalTamuSchema.optional(),
 });
 
 export type CheckoutInput = z.infer<typeof checkoutInputSchema>;

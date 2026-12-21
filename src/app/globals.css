@@ -10,8 +10,12 @@
 
   --color-canvas: var(--color-canvas);
   --color-surface-soft: var(--color-surface-soft);
+  --color-surface-sand: var(--color-surface-sand);
+  --color-surface-peach: var(--color-surface-peach);
+  --color-surface-peach-strong: var(--color-surface-peach-strong);
   --color-surface-card: var(--color-surface-card);
   --color-surface-strong: var(--color-surface-strong);
+  --color-surface-charcoal: var(--color-surface-charcoal);
   --color-surface-dark: var(--color-surface-dark);
   --color-surface-dark-elevated: var(--color-surface-dark-elevated);
   --color-hairline: var(--color-hairline);
@@ -59,13 +63,13 @@ html {
 body {
   font-family: var(--font-body);
   font-size: var(--text-body-md-size);
+  font-weight: 400;
   line-height: var(--text-body-md-leading);
   background-color: var(--color-canvas);
   color: var(--color-body);
   min-height: 100dvh;
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,4 +253,68 @@ footer :focus-visible {
 
 .sr-skip-link:focus {
   left: var(--space-md);
+}
+
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero-stage {
+    min-height: clamp(500px, calc(100svh - var(--nav-height) - 24px), 640px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-stage {
+    min-height: clamp(560px, calc(100svh - var(--nav-height) - 24px), 700px);
+  }
 }

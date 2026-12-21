@@ -20,15 +20,15 @@ export function ProductCard({
   const hasRating = template.rating !== null && template.rating.count > 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent-clay)] hover:shadow-[var(--shadow-lg)]">
+    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] shadow-[var(--shadow-sm)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[var(--color-accent-clay)] hover:shadow-[var(--shadow-lg)]">
       <div className="p-3 pb-0">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--color-hairline-soft)] bg-[var(--color-surface-card)]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[var(--color-hairline-soft)] bg-gradient-to-br from-[var(--color-surface-peach)] to-[var(--color-surface-sand)]">
           <Image
             src={template.gambarPreview}
             alt={`Preview tema ${template.nama}`}
             fill
             sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 520px"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         </div>
       </div>

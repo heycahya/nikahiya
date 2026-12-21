@@ -66,22 +66,22 @@ export function Navbar() {
             <Image
               src={SITE_ASSETS.logoHorizontalTerracotta}
               alt={SITE_NAME}
-              width={110}
-              height={33}
-              className="h-8 w-auto"
+              width={132}
+              height={40}
+              className="h-9 w-auto md:h-10"
             />
           </Link>
         </div>
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center justify-center gap-1 md:flex lg:gap-3"
+          className="hidden items-center justify-center gap-2 md:flex lg:gap-4"
         >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-md)] px-3.5 font-[family-name:var(--font-display)] text-[14px] font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-primary)]"
+              className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center rounded-full px-4 font-[family-name:var(--font-display)] text-[15px] font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-surface-soft)] hover:text-[var(--color-primary)]"
             >
               {item.label}
             </Link>
@@ -91,9 +91,9 @@ export function Navbar() {
         <div className="hidden items-center justify-end md:flex">
           <Link
             href={NAV_CONTACT_LINK.href}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-[#8C857D] bg-[var(--color-canvas)] px-4 font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-ink)] shadow-[var(--shadow-xs)] transition-all hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)]"
+            className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 font-[family-name:var(--font-display)] text-[14.5px] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(24,24,27,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--color-primary)] hover:shadow-[0_8px_18px_-6px_rgba(163,56,30,0.45)] active:translate-y-0"
           >
-            <MaterialIcon name="mail" className="text-[17px]" />
+            <MaterialIcon name="mail" className="text-[18px]" />
             <span>{NAV_CONTACT_LINK.label}</span>
           </Link>
         </div>

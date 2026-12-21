@@ -69,7 +69,14 @@ export interface OrderRow {
   template_id: string;
   nama_mempelai_wanita: string;
   nama_mempelai_pria: string;
+  nama_panggilan_wanita?: string | null;
+  nama_panggilan_pria?: string | null;
   tanggal_acara: string;
+  jam_acara?: string | null;
+  nama_lokasi?: string | null;
+  kota_acara?: string | null;
+  detail_mempelai_acara?: Record<string, unknown> | null;
+  amplop_digital_tamu?: Record<string, unknown> | null;
   harga_awal: number;
   promo_code_id: string | null;
   potongan_promo: number;

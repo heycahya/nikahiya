@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildCheckoutPaymentPath } from "@/lib/domain/invoice";
+import { hasForbiddenCheckoutGiftField } from "@/lib/domain/order";
 import {
   createOrderFromCheckout,
   OrderServiceError,
@@ -14,6 +15,17 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       { ok: false, error: "Payload order tidak valid" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  if (hasForbiddenCheckoutGiftField(body)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Data amplop digital untuk tamu belum boleh diisi di Step 1 Checkout. Lengkapi setelah pembayaran terverifikasi.",
+      },
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
