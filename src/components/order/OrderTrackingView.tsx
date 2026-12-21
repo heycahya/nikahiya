@@ -8,7 +8,12 @@ import {
   type OrderStatus,
   type PaymentStatus,
 } from "@/types/domain";
+import type {
+  AmplopDigitalTamu,
+  DetailMempelaiAcara,
+} from "@/lib/domain/order";
 import { OrderStatusPills } from "./OrderStatusPills";
+import { OrderSupplementaryForm } from "./OrderSupplementaryForm";
 import {
   TestimonialForm,
   type ExistingTestimonialData,
@@ -42,6 +47,8 @@ export interface OrderTrackingViewProps {
   readonly invoicePdfPath: string;
   readonly waHref: string;
   readonly existingTestimonial: ExistingTestimonialData | null;
+  readonly detailMempelaiAcara?: Partial<DetailMempelaiAcara> | null;
+  readonly amplopDigitalTamu?: Partial<AmplopDigitalTamu> | null;
 }
 
 function formatDateOnly(isoDate: string): string {
@@ -88,6 +95,8 @@ export function OrderTrackingView({
   invoicePdfPath,
   waHref,
   existingTestimonial,
+  detailMempelaiAcara,
+  amplopDigitalTamu,
 }: OrderTrackingViewProps) {
   const activeUntilIso =
     linkAktifSampai ??
@@ -290,6 +299,15 @@ export function OrderTrackingView({
             </a>
           </div>
         </section>
+      ) : null}
+
+      {statusPembayaran === "lunas_terverifikasi" ? (
+        <OrderSupplementaryForm
+          kodeOrder={kodeOrder}
+          trackingToken={trackingToken}
+          initialDetails={detailMempelaiAcara}
+          initialGift={amplopDigitalTamu}
+        />
       ) : null}
 
       {statusOrder === "selesai" ? (

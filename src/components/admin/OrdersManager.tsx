@@ -67,8 +67,13 @@ export function OrdersManager({
     nomorWhatsApp: "",
     email: "",
     namaMempelaiWanita: "",
+    namaPanggilanWanita: "",
     namaMempelaiPria: "",
+    namaPanggilanPria: "",
     tanggalAcara: "",
+    jamAcara: "",
+    namaLokasi: "",
+    kotaAcara: "",
     templateSlug: activeTemplates[0]?.slug ?? "",
     kodePromo: "",
     catatan: "",
@@ -160,8 +165,13 @@ export function OrdersManager({
         nomorWhatsApp: "",
         email: "",
         namaMempelaiWanita: "",
+        namaPanggilanWanita: "",
         namaMempelaiPria: "",
+        namaPanggilanPria: "",
         tanggalAcara: "",
+        jamAcara: "",
+        namaLokasi: "",
+        kotaAcara: "",
         templateSlug: activeTemplates[0]?.slug ?? "",
         kodePromo: "",
         catatan: "",
@@ -259,7 +269,7 @@ export function OrdersManager({
           </select>
           <input
             required
-            placeholder="Nama Mempelai Wanita"
+            placeholder="Nama Lengkap Mempelai Wanita"
             value={manual.namaMempelaiWanita}
             onChange={(e) =>
               setManual({ ...manual, namaMempelaiWanita: e.target.value })
@@ -268,7 +278,16 @@ export function OrdersManager({
           />
           <input
             required
-            placeholder="Nama Mempelai Pria"
+            placeholder="Nama Panggilan Wanita"
+            value={manual.namaPanggilanWanita}
+            onChange={(e) =>
+              setManual({ ...manual, namaPanggilanWanita: e.target.value })
+            }
+            className={INPUT_CLASS}
+          />
+          <input
+            required
+            placeholder="Nama Lengkap Mempelai Pria"
             value={manual.namaMempelaiPria}
             onChange={(e) =>
               setManual({ ...manual, namaMempelaiPria: e.target.value })
@@ -277,9 +296,39 @@ export function OrdersManager({
           />
           <input
             required
+            placeholder="Nama Panggilan Pria"
+            value={manual.namaPanggilanPria}
+            onChange={(e) =>
+              setManual({ ...manual, namaPanggilanPria: e.target.value })
+            }
+            className={INPUT_CLASS}
+          />
+          <input
+            required
             type="date"
             value={manual.tanggalAcara}
             onChange={(e) => setManual({ ...manual, tanggalAcara: e.target.value })}
+            className={INPUT_CLASS}
+          />
+          <input
+            required
+            placeholder="Jam Acara (mis. 08.00 WIB)"
+            value={manual.jamAcara}
+            onChange={(e) => setManual({ ...manual, jamAcara: e.target.value })}
+            className={INPUT_CLASS}
+          />
+          <input
+            required
+            placeholder="Nama Lokasi"
+            value={manual.namaLokasi}
+            onChange={(e) => setManual({ ...manual, namaLokasi: e.target.value })}
+            className={INPUT_CLASS}
+          />
+          <input
+            required
+            placeholder="Kota"
+            value={manual.kotaAcara}
+            onChange={(e) => setManual({ ...manual, kotaAcara: e.target.value })}
             className={INPUT_CLASS}
           />
           <input

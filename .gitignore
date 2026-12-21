@@ -25,6 +25,7 @@ coverage/
 *.log
 npm-debug.log*
 
-# ECC runtime dependencies & machine-local install state
-.agents/node_modules/
-.agents/ecc-install-state.json
+# Local AI / Agent files (keep local only)
+.agents/
+.agent/
+AGENTS.md

@@ -7,8 +7,10 @@ import {
 } from "@/lib/domain/pricing";
 import {
   checkoutInputSchema,
+  hasForbiddenCheckoutGiftField,
   isValidOrderCode,
   normalizeWhatsAppNumber,
+  orderSupplementaryDetailsSchema,
   testimonialInputSchema,
   TRACKING_TOKEN_PATTERN,
 } from "@/lib/domain/order";
@@ -231,6 +233,12 @@ export async function createOrderFromCheckout(
   rawInput: unknown,
   source: OrderSource = "web",
 ): Promise<CreateOrderResult> {
+  if (hasForbiddenCheckoutGiftField(rawInput)) {
+    throw new OrderServiceError(
+      "Data amplop digital untuk tamu hanya bisa diisi setelah pembayaran terverifikasi.",
+      400,
+    );
+  }
   const parsed = checkoutInputSchema.safeParse(rawInput);
   if (!parsed.success) {
     const firstIssue = parsed.error.issues[0]?.message ?? "Data checkout tidak valid";
@@ -282,6 +290,25 @@ export async function createOrderFromCheckout(
     | undefined;
   if (!row) {
     throw new OrderServiceError("Gagal membaca hasil pembuatan order", 500);
+  }
+
+  const { error: detailsError } = await adminClient
+    .from("orders")
+    .update({
+      nama_panggilan_wanita: input.namaPanggilanWanita,
+      nama_panggilan_pria: input.namaPanggilanPria,
+      jam_acara: input.jamAcara,
+      nama_lokasi: input.namaLokasi,
+      kota_acara: input.kotaAcara,
+      detail_mempelai_acara: input.detailMempelaiAcara ?? {},
+    })
+    .eq("id", row.order_id);
+
+  if (detailsError) {
+    console.warn("Detail hybrid checkout belum tersimpan (cek migrasi 0005)", {
+      code: detailsError.code,
+      message: detailsError.message,
+    });
   }
 
   return {
@@ -567,4 +594,61 @@ export async function submitCustomerTestimonialForOrder(
     statusModerasi: "menunggu_persetujuan",
     message: TESTIMONIAL_SUBMITTED_MESSAGE,
   };
+}
+
+export async function saveOrderSupplementaryDetails(
+  kodeOrder: string,
+  trackingToken: string,
+  rawInput: unknown,
+): Promise<void> {
+  if (
+    !isValidOrderCode(kodeOrder) ||
+    !TRACKING_TOKEN_PATTERN.test(trackingToken)
+  ) {
+    throw new OrderServiceError("Order tidak ditemukan", 404);
+  }
+
+  const parsed = orderSupplementaryDetailsSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    throw new OrderServiceError(
+      parsed.error.issues[0]?.message ?? "Data lanjutan tidak valid",
+      400,
+    );
+  }
+
+  const adminClient = createAdminClient();
+  const { data: orderData, error: orderError } = await adminClient
+    .from("orders")
+    .select("id, status_pembayaran")
+    .eq("kode_order", kodeOrder)
+    .eq("tracking_token", trackingToken)
+    .maybeSingle();
+
+  if (orderError || !orderData) {
+    throw new OrderServiceError("Order tidak ditemukan", 404);
+  }
+
+  const order = orderData as { id: string; status_pembayaran: string };
+  if (order.status_pembayaran !== "lunas_terverifikasi") {
+    throw new OrderServiceError(
+      "Data lanjutan dan amplop digital tamu hanya dapat diisi setelah pembayaran terverifikasi.",
+      403,
+    );
+  }
+
+  const { error: updateError } = await adminClient
+    .from("orders")
+    .update({
+      detail_mempelai_acara: parsed.data.detailMempelaiAcara,
+      amplop_digital_tamu: parsed.data.amplopDigitalTamu ?? null,
+      diubah_pada: new Date().toISOString(),
+    })
+    .eq("id", order.id);
+
+  if (updateError) {
+    throw new OrderServiceError(
+      "Gagal menyimpan data lanjutan. Pastikan migrasi database 0005 sudah diterapkan.",
+      500,
+    );
+  }
 }

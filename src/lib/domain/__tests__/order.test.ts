@@ -17,8 +17,10 @@ import {
   formatInvoiceNumber,
   formatOrderCode,
   getJakartaYear,
+  hasForbiddenCheckoutGiftField,
   isOrderPaymentExpired,
   normalizeWhatsAppNumber,
+  orderSupplementaryDetailsSchema,
   parseIsoDate,
   testimonialInputSchema,
 } from "../order";
@@ -97,9 +99,14 @@ describe("order domain logic", () => {
       namaPemesan: "Anin Putri",
       nomorWhatsApp: "0877-2314-3269",
       email: "ANIN@example.com",
-      namaMempelaiWanita: "Anin",
-      namaMempelaiPria: "Raka",
+      namaMempelaiWanita: "Anin Putri",
+      namaPanggilanWanita: "Anin",
+      namaMempelaiPria: "Raka Pratama",
+      namaPanggilanPria: "Raka",
       tanggalAcara: "2027-02-20",
+      jamAcara: "08.00 - Selesai WIB",
+      namaLokasi: "Rumah Keluarga Prameswari",
+      kotaAcara: "Bandung",
       templateSlug: "01-azure-modern",
       kodePromo: "  hemat20  ",
     });
@@ -109,6 +116,46 @@ describe("order domain logic", () => {
       expect(validCheckout.data.kodePromo).toBe("HEMAT20");
       expect(validCheckout.data.catatan).toBe("");
     }
+
+    expect(
+      checkoutInputSchema.safeParse({
+        namaPemesan: "Anin Putri",
+        nomorWhatsApp: "0877-2314-3269",
+        email: "anin@example.com",
+        namaMempelaiWanita: "Anin Putri",
+        namaMempelaiPria: "Raka Pratama",
+        tanggalAcara: "2027-02-20",
+        templateSlug: "01-azure-modern",
+      }).success,
+    ).toBe(false);
+
+    expect(
+      hasForbiddenCheckoutGiftField({ amplopDigitalTamu: { daftarAkun: [] } }),
+    ).toBe(true);
+    expect(hasForbiddenCheckoutGiftField({ namaPemesan: "Anin" })).toBe(false);
+
+    expect(
+      orderSupplementaryDetailsSchema.safeParse({
+        detailMempelaiAcara: {
+          mapsAkadUrl: "javascript:alert(1)",
+        },
+      }).success,
+    ).toBe(false);
+
+    expect(
+      orderSupplementaryDetailsSchema.safeParse({
+        detailMempelaiAcara: {
+          mapsAkadUrl: "https://maps.app.goo.gl/example",
+          linkFoto: "https://drive.google.com/drive/folders/abc",
+        },
+        amplopDigitalTamu: {
+          daftarAkun: [
+            { penyedia: "BCA", nomorTujuan: "1234567890", atasNama: "Anin" },
+          ],
+          alamatKadoFisik: "Jl. Melati No. 1",
+        },
+      }).success,
+    ).toBe(true);
 
     expect(
       testimonialInputSchema.safeParse({

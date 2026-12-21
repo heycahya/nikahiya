@@ -90,4 +90,32 @@ describe("CheckoutDataForm", () => {
       expect.objectContaining({ method: "POST" }),
     );
   });
+
+  it("renders hybrid core required fields and optional collapsible Data Mempelai dan Acara without digital gift", () => {
+    render(
+      <CheckoutDataForm
+        template={template}
+        hargaNormal={219000}
+        autoCampaign={null}
+      />,
+    );
+
+    expect(screen.getByLabelText("Nama Panggilan Wanita")).toBeRequired();
+    expect(screen.getByLabelText("Nama Panggilan Pria")).toBeRequired();
+    expect(screen.getByLabelText("Jam Acara")).toBeRequired();
+    expect(screen.getByLabelText("Nama Lokasi")).toBeRequired();
+    expect(screen.getByLabelText("Kota")).toBeRequired();
+
+    const accordionBtn = screen.getByRole("button", {
+      name: /Data Mempelai dan Acara/i,
+    });
+    expect(accordionBtn).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(accordionBtn);
+    expect(accordionBtn).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByLabelText("Nama Orang Tua Wanita")).toBeInTheDocument();
+    expect(screen.getByLabelText("Link Google Maps Akad")).toBeInTheDocument();
+    expect(screen.getByLabelText("Link Foto (Google Drive)")).toBeInTheDocument();
+    expect(document.body.textContent?.toLowerCase()).not.toContain("amplop");
+    expect(document.body.textContent?.toLowerCase()).not.toContain("rekening");
+  });
 });

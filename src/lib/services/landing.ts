@@ -68,16 +68,15 @@ export interface LandingPageData {
 export const DEFAULT_WHATSAPP_ORDER = "6287723143269";
 
 export const DEFAULT_LANDING_COPY: LandingCopy = {
-  heroBadge: "Dibuat Khusus Untuk Kamu",
-  heroTitle: "Bantu Sambut Tamu Sebelum Datang",
+  heroBadge: "Dibuat khusus per pasangan",
+  heroTitle: "Undangan digital yang menyapa setiap tamu.",
   heroSubtitle:
-    "Kami buatkan undangan digital premium dengan nama tamu personal dan RSVP real-time, siap 2x24 jam setelah data lengkap, maks. 2 revisi.",
+    "Satu link rapi dengan nama tamu di sampul dan RSVP langsung. Jadi 2x24 jam setelah data lengkap, termasuk 2x revisi.",
   trustStrip:
-    "2x24 jam setelah data lengkap · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar via QRIS",
-  introText:
-    "Undangan itu salam pertama ke tamu. Sebelum hari H, sebelum mereka datang, yang mereka buka duluan adalah link dari kalian. Di Nikahiya, tamu yang buka link itu disambut pakai namanya sendiri. Tanggal, lokasi, RSVP, galeri, dan musik sudah ada di dalam satu link yang sama.",
-  ctaEndTitle: "Siap Disambut Sebelum Datang?",
-  ctaEndSubtitle: "Pilih temamu, bayar lunas via QRIS, link jadi 2x24 jam.",
+    "Jadi 2x24 jam · Maks. 2 revisi · Nama tamu personal · RSVP real-time · Bayar QRIS",
+  introText: "",
+  ctaEndTitle: "Siap menyambut tamumu?",
+  ctaEndSubtitle: "Pilih tema, bayar lunas via QRIS, undangan siap dalam 2x24 jam.",
 };
 
 export function buildDefaultFaqItems(hargaNormal: number): readonly FaqItem[] {
@@ -85,12 +84,12 @@ export function buildDefaultFaqItems(hargaNormal: number): readonly FaqItem[] {
     {
       pertanyaan: "Berapa lama undangannya jadi?",
       jawaban:
-        "2x24 jam setelah data lengkap diterima dan pembayaran lunas terverifikasi.",
+        "2x24 jam setelah data lengkap kami terima dan pembayaranmu lunas terverifikasi.",
     },
     {
       pertanyaan: "Bayarnya gimana?",
       jawaban:
-        "Lunas 100% di awal via QRIS, pas checkout di web. Tidak ada DP, tidak ada cicilan, tidak pakai transfer bank untuk launch ini. Setelah order dibuat, selesaikan pembayaran dalam 1x24 jam, lewat dari itu order otomatis batal. Setelah bayar, upload bukti bayarnya di halaman pembayaran. Status bayar berubah jadi Lunas / Terverifikasi setelah admin cek buktinya.",
+        "Lunas 100% di awal lewat QRIS saat checkout di web. Tidak ada DP, cicilan, atau transfer bank. Selesaikan bayar dalam 1x24 jam agar order tidak batal otomatis, lalu unggah bukti bayar di halaman pembayaran untuk verifikasi admin.",
     },
     {
       pertanyaan: "Bisa revisi berapa kali?",
@@ -99,11 +98,11 @@ export function buildDefaultFaqItems(hargaNormal: number): readonly FaqItem[] {
     {
       pertanyaan: "Data apa saja yang perlu disiapkan?",
       jawaban:
-        "Buat checkout, isi form-nya: nama pemesan, nomor WhatsApp, email, nama mempelai wanita, nama mempelai pria, dan tanggal acara. Kode promo diisi kalau ada, catatan boleh diisi kalau ada permintaan khusus. Data lengkap buat pengerjaan dikumpulkan setelah pembayaran terverifikasi.",
+        "Saat checkout cukup isi nama pemesan, WhatsApp, email, nama kedua mempelai, dan tanggal acara (plus kode promo atau catatan bila ada). Data lengkap untuk pengerjaan seperti foto, lokasi, dan detail acara kami kumpulkan setelah pembayaran terverifikasi.",
     },
     {
-      pertanyaan: "Harganya berapa, sudah termasuk apa saja?",
-      jawaban: `${formatRupiah(hargaNormal)}, satu harga untuk satu undangan. Sudah termasuk nama tamu personal di cover, RSVP real-time, revisi maksimal 2x, dan link undangan aktif 1 tahun sejak tanggal acara. Bayar lunas via QRIS pas checkout, pengerjaan selesai 2x24 jam setelah data lengkap. Saat ini tidak ada promo yang aktif; kalau nanti ada campaign, info promo dan kode promonya tampil di card produk dan di checkout.`,
+      pertanyaan: "Harganya berapa dan sudah termasuk apa saja?",
+      jawaban: `${formatRupiah(hargaNormal)}, satu harga untuk semua tema. Sudah termasuk nama tamu personal di sampul, RSVP real-time, revisi maksimal 2x, dan masa aktif link 1 tahun sejak tanggal acara. Pengerjaan selesai 2x24 jam setelah data lengkap. Jika ada campaign promo aktif, potongannya otomatis terlihat di kartu tema dan halaman checkout.`,
     },
   ];
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { formatRupiah } from "@/lib/domain/pricing";
 import type { ActivePublicCampaign } from "@/lib/services/landing";
 import type { CatalogTemplateItem } from "@/lib/services/templates";
@@ -22,7 +23,7 @@ interface AppliedPromoState {
 }
 
 const INPUT_CLASS =
-  "min-h-[44px] w-full rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] px-3.5 py-2.5 text-[16px] text-[var(--color-ink)] placeholder:text-[var(--color-muted-soft)] focus:border-[var(--color-primary)] focus:outline-none";
+  "min-h-[44px] w-full rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-[16px] text-[var(--color-ink)] placeholder:text-[var(--color-muted-soft)] focus:border-[var(--color-primary)] focus:outline-none";
 
 const LABEL_CLASS =
   "block text-[14px] font-semibold text-[var(--color-ink)]";
@@ -37,10 +38,29 @@ export function CheckoutDataForm({
   const [nomorWhatsApp, setNomorWhatsApp] = useState("");
   const [email, setEmail] = useState("");
   const [namaMempelaiWanita, setNamaMempelaiWanita] = useState("");
+  const [namaPanggilanWanita, setNamaPanggilanWanita] = useState("");
   const [namaMempelaiPria, setNamaMempelaiPria] = useState("");
+  const [namaPanggilanPria, setNamaPanggilanPria] = useState("");
   const [tanggalAcara, setTanggalAcara] = useState("");
+  const [jamAcara, setJamAcara] = useState("");
+  const [namaLokasi, setNamaLokasi] = useState("");
+  const [kotaAcara, setKotaAcara] = useState("");
   const [kodePromoInput, setKodePromoInput] = useState("");
   const [catatan, setCatatan] = useState("");
+
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [namaOrangTuaWanita, setNamaOrangTuaWanita] = useState("");
+  const [anakKeWanita, setAnakKeWanita] = useState("");
+  const [igWanita, setIgWanita] = useState("");
+  const [namaOrangTuaPria, setNamaOrangTuaPria] = useState("");
+  const [anakKePria, setAnakKePria] = useState("");
+  const [igPria, setIgPria] = useState("");
+  const [detailAkad, setDetailAkad] = useState("");
+  const [mapsAkadUrl, setMapsAkadUrl] = useState("");
+  const [detailResepsi, setDetailResepsi] = useState("");
+  const [mapsResepsiUrl, setMapsResepsiUrl] = useState("");
+  const [linkFoto, setLinkFoto] = useState("");
+  const [linkMusik, setLinkMusik] = useState("");
 
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoError, setPromoError] = useState<string | null>(null);
@@ -83,7 +103,10 @@ export function CheckoutDataForm({
         };
       };
       if (!response.ok || !json.ok || !json.data) {
-        setPromoError(json.error ?? "Kode promo tidak bisa dipakai. Cek lagi kodenya, masa berlakunya, atau kuotanya.");
+        setPromoError(
+          json.error ??
+            "Kode promo tidak bisa dipakai. Cek lagi kodenya, masa berlakunya, atau kuotanya.",
+        );
         return;
       }
       if (!json.data.valid || !json.data.kode) {
@@ -109,6 +132,21 @@ export function CheckoutDataForm({
     setSubmitError(null);
     setSubmitting(true);
     try {
+      const hasAnyDetail = [
+        namaOrangTuaWanita,
+        anakKeWanita,
+        igWanita,
+        namaOrangTuaPria,
+        anakKePria,
+        igPria,
+        detailAkad,
+        mapsAkadUrl,
+        detailResepsi,
+        mapsResepsiUrl,
+        linkFoto,
+        linkMusik,
+      ].some((v) => v.trim().length > 0);
+
       const response = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -117,11 +155,32 @@ export function CheckoutDataForm({
           nomorWhatsApp,
           email,
           namaMempelaiWanita,
+          namaPanggilanWanita,
           namaMempelaiPria,
+          namaPanggilanPria,
           tanggalAcara,
+          jamAcara,
+          namaLokasi,
+          kotaAcara,
           templateSlug: template.slug,
           kodePromo: appliedPromo?.kode ?? (kodePromoInput.trim() || undefined),
           catatan,
+          detailMempelaiAcara: hasAnyDetail
+            ? {
+                namaOrangTuaWanita,
+                anakKeWanita,
+                igWanita,
+                namaOrangTuaPria,
+                anakKePria,
+                igPria,
+                detailAkad,
+                mapsAkadUrl,
+                detailResepsi,
+                mapsResepsiUrl,
+                linkFoto,
+                linkMusik,
+              }
+            : undefined,
         }),
       });
       const json = (await response.json()) as {
@@ -130,7 +189,9 @@ export function CheckoutDataForm({
         data?: { nextUrl: string };
       };
       if (!response.ok || !json.ok || !json.data) {
-        setSubmitError(json.error ?? "Gagal membuat order. Periksa kembali datamu.");
+        setSubmitError(
+          json.error ?? "Gagal membuat order. Periksa kembali datamu.",
+        );
         return;
       }
       router.push(json.data.nextUrl);
@@ -163,44 +224,46 @@ export function CheckoutDataForm({
           />
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor="nomorWhatsApp" className={LABEL_CLASS}>
-            Nomor WhatsApp
-          </label>
-          <input
-            id="nomorWhatsApp"
-            name="nomorWhatsApp"
-            type="tel"
-            inputMode="tel"
-            required
-            autoComplete="tel"
-            placeholder="08xxxxxxxxxx"
-            value={nomorWhatsApp}
-            onChange={(e) => setNomorWhatsApp(e.target.value)}
-            className={INPUT_CLASS}
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="email" className={LABEL_CLASS}>
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={INPUT_CLASS}
-          />
-        </div>
-
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
+            <label htmlFor="nomorWhatsApp" className={LABEL_CLASS}>
+              Nomor WhatsApp
+            </label>
+            <input
+              id="nomorWhatsApp"
+              name="nomorWhatsApp"
+              type="tel"
+              inputMode="tel"
+              required
+              autoComplete="tel"
+              placeholder="08xxxxxxxxxx"
+              value={nomorWhatsApp}
+              onChange={(e) => setNomorWhatsApp(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="email" className={LABEL_CLASS}>
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-hairline)] pt-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
             <label htmlFor="namaMempelaiWanita" className={LABEL_CLASS}>
-              Nama Mempelai Wanita
+              Nama Lengkap Mempelai Wanita
             </label>
             <input
               id="namaMempelaiWanita"
@@ -212,10 +275,23 @@ export function CheckoutDataForm({
               className={INPUT_CLASS}
             />
           </div>
-
+          <div className="space-y-1.5">
+            <label htmlFor="namaPanggilanWanita" className={LABEL_CLASS}>
+              Nama Panggilan Wanita
+            </label>
+            <input
+              id="namaPanggilanWanita"
+              name="namaPanggilanWanita"
+              type="text"
+              required
+              value={namaPanggilanWanita}
+              onChange={(e) => setNamaPanggilanWanita(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
           <div className="space-y-1.5">
             <label htmlFor="namaMempelaiPria" className={LABEL_CLASS}>
-              Nama Mempelai Pria
+              Nama Lengkap Mempelai Pria
             </label>
             <input
               id="namaMempelaiPria"
@@ -227,21 +303,271 @@ export function CheckoutDataForm({
               className={INPUT_CLASS}
             />
           </div>
+          <div className="space-y-1.5">
+            <label htmlFor="namaPanggilanPria" className={LABEL_CLASS}>
+              Nama Panggilan Pria
+            </label>
+            <input
+              id="namaPanggilanPria"
+              name="namaPanggilanPria"
+              type="text"
+              required
+              value={namaPanggilanPria}
+              onChange={(e) => setNamaPanggilanPria(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor="tanggalAcara" className={LABEL_CLASS}>
-            Tanggal Acara
-          </label>
-          <input
-            id="tanggalAcara"
-            name="tanggalAcara"
-            type="date"
-            required
-            value={tanggalAcara}
-            onChange={(e) => setTanggalAcara(e.target.value)}
-            className={INPUT_CLASS}
-          />
+        <div className="grid grid-cols-1 gap-4 border-t border-[var(--color-hairline)] pt-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <label htmlFor="tanggalAcara" className={LABEL_CLASS}>
+              Tanggal Acara
+            </label>
+            <input
+              id="tanggalAcara"
+              name="tanggalAcara"
+              type="date"
+              required
+              value={tanggalAcara}
+              onChange={(e) => setTanggalAcara(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="jamAcara" className={LABEL_CLASS}>
+              Jam Acara
+            </label>
+            <input
+              id="jamAcara"
+              name="jamAcara"
+              type="text"
+              required
+              placeholder="Contoh: 08.00 - Selesai WIB"
+              value={jamAcara}
+              onChange={(e) => setJamAcara(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="namaLokasi" className={LABEL_CLASS}>
+              Nama Lokasi
+            </label>
+            <input
+              id="namaLokasi"
+              name="namaLokasi"
+              type="text"
+              required
+              placeholder="Nama gedung / rumah / masjid"
+              value={namaLokasi}
+              onChange={(e) => setNamaLokasi(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="kotaAcara" className={LABEL_CLASS}>
+              Kota
+            </label>
+            <input
+              id="kotaAcara"
+              name="kotaAcara"
+              type="text"
+              required
+              placeholder="Contoh: Bandung"
+              value={kotaAcara}
+              onChange={(e) => setKotaAcara(e.target.value)}
+              className={INPUT_CLASS}
+            />
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)]">
+          <button
+            type="button"
+            aria-expanded={detailsOpen}
+            aria-controls="checkout-extra-details"
+            onClick={() => setDetailsOpen((prev) => !prev)}
+            className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--color-surface-peach)]/50"
+          >
+            <div>
+              <p className="font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-ink)]">
+                Data Mempelai dan Acara (Opsional)
+              </p>
+              <p className="text-[12px] text-[var(--color-muted)]">
+                Boleh diisi sekarang, atau dilengkapi nanti setelah pembayaran terverifikasi.
+              </p>
+            </div>
+            <MaterialIcon
+              name="expand_more"
+              className={`shrink-0 text-[22px] text-[var(--color-primary)] transition-transform duration-200 ${
+                detailsOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          {detailsOpen ? (
+            <div
+              id="checkout-extra-details"
+              className="grid grid-cols-1 gap-4 border-t border-[var(--color-hairline-soft)] p-4 sm:grid-cols-2"
+            >
+              <div className="space-y-1.5">
+                <label htmlFor="namaOrangTuaWanita" className={LABEL_CLASS}>
+                  Nama Orang Tua Wanita
+                </label>
+                <input
+                  id="namaOrangTuaWanita"
+                  type="text"
+                  placeholder="Bpk. ... & Ibu ..."
+                  value={namaOrangTuaWanita}
+                  onChange={(e) => setNamaOrangTuaWanita(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="namaOrangTuaPria" className={LABEL_CLASS}>
+                  Nama Orang Tua Pria
+                </label>
+                <input
+                  id="namaOrangTuaPria"
+                  type="text"
+                  placeholder="Bpk. ... & Ibu ..."
+                  value={namaOrangTuaPria}
+                  onChange={(e) => setNamaOrangTuaPria(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="anakKeWanita" className={LABEL_CLASS}>
+                  Anak Ke-berapa (Wanita)
+                </label>
+                <input
+                  id="anakKeWanita"
+                  type="text"
+                  placeholder="Contoh: Putri pertama"
+                  value={anakKeWanita}
+                  onChange={(e) => setAnakKeWanita(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="anakKePria" className={LABEL_CLASS}>
+                  Anak Ke-berapa (Pria)
+                </label>
+                <input
+                  id="anakKePria"
+                  type="text"
+                  placeholder="Contoh: Putra kedua"
+                  value={anakKePria}
+                  onChange={(e) => setAnakKePria(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="igWanita" className={LABEL_CLASS}>
+                  Instagram Mempelai Wanita
+                </label>
+                <input
+                  id="igWanita"
+                  type="text"
+                  placeholder="@username"
+                  value={igWanita}
+                  onChange={(e) => setIgWanita(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="igPria" className={LABEL_CLASS}>
+                  Instagram Mempelai Pria
+                </label>
+                <input
+                  id="igPria"
+                  type="text"
+                  placeholder="@username"
+                  value={igPria}
+                  onChange={(e) => setIgPria(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <label htmlFor="detailAkad" className={LABEL_CLASS}>
+                  Detail Akad Nikah / Pemberkatan
+                </label>
+                <textarea
+                  id="detailAkad"
+                  rows={2}
+                  placeholder="Tanggal, jam, alamat lengkap"
+                  value={detailAkad}
+                  onChange={(e) => setDetailAkad(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <label htmlFor="mapsAkadUrl" className={LABEL_CLASS}>
+                  Link Google Maps Akad
+                </label>
+                <input
+                  id="mapsAkadUrl"
+                  type="url"
+                  placeholder="https://maps.app.goo.gl/..."
+                  value={mapsAkadUrl}
+                  onChange={(e) => setMapsAkadUrl(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <label htmlFor="detailResepsi" className={LABEL_CLASS}>
+                  Detail Resepsi
+                </label>
+                <textarea
+                  id="detailResepsi"
+                  rows={2}
+                  placeholder="Tanggal, jam, alamat lengkap"
+                  value={detailResepsi}
+                  onChange={(e) => setDetailResepsi(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <label htmlFor="mapsResepsiUrl" className={LABEL_CLASS}>
+                  Link Google Maps Resepsi
+                </label>
+                <input
+                  id="mapsResepsiUrl"
+                  type="url"
+                  placeholder="https://maps.app.goo.gl/..."
+                  value={mapsResepsiUrl}
+                  onChange={(e) => setMapsResepsiUrl(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="linkFoto" className={LABEL_CLASS}>
+                  Link Foto (Google Drive)
+                </label>
+                <input
+                  id="linkFoto"
+                  type="url"
+                  placeholder="https://drive.google.com/..."
+                  value={linkFoto}
+                  onChange={(e) => setLinkFoto(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="linkMusik" className={LABEL_CLASS}>
+                  Link Musik / Request Lagu
+                </label>
+                <input
+                  id="linkMusik"
+                  type="url"
+                  placeholder="https://..."
+                  value={linkMusik}
+                  onChange={(e) => setLinkMusik(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="space-y-1.5">
@@ -258,12 +584,8 @@ export function CheckoutDataForm({
               value={kodePromoInput}
               onChange={(e) => {
                 setKodePromoInput(e.target.value);
-                if (appliedPromo) {
-                  setAppliedPromo(null);
-                }
-                if (promoError) {
-                  setPromoError(null);
-                }
+                if (appliedPromo) setAppliedPromo(null);
+                if (promoError) setPromoError(null);
               }}
               className={`${INPUT_CLASS} font-[family-name:var(--font-mono)] uppercase`}
             />
@@ -299,7 +621,7 @@ export function CheckoutDataForm({
             maxLength={1000}
             value={catatan}
             onChange={(e) => setCatatan(e.target.value)}
-            className="w-full rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] px-3.5 py-2.5 text-[16px] text-[var(--color-ink)] placeholder:text-[var(--color-muted-soft)] focus:border-[var(--color-primary)] focus:outline-none"
+            className="w-full rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-[16px] text-[var(--color-ink)] placeholder:text-[var(--color-muted-soft)] focus:border-[var(--color-primary)] focus:outline-none"
           />
         </div>
       </div>
@@ -309,7 +631,7 @@ export function CheckoutDataForm({
           Ringkasan Order
         </h2>
 
-        <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-3">
+        <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-3">
           <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-hairline-soft)] bg-[var(--color-surface-card)]">
             <Image
               src={template.gambarPreview}

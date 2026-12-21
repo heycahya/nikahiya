@@ -1,3 +1,4 @@
+import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { getInitials } from "@/lib/domain/initials";
 import type { ApprovedPublicTestimonial } from "@/lib/services/landing";
 
@@ -17,7 +18,7 @@ export function TestimonialsSection({
   return (
     <section
       id="testimoni"
-      className="border-t border-[var(--color-hairline-soft)] bg-[var(--color-canvas)] py-14 md:py-[88px]"
+      className="border-t border-[var(--color-hairline)] bg-[var(--color-surface-soft)] py-14 md:py-24"
     >
       <div className="container-page">
         <h2
@@ -35,12 +36,12 @@ export function TestimonialsSection({
           {testimonials.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-surface-soft)] p-6"
+              className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6 shadow-[var(--shadow-xs)]"
             >
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-card)] font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-primary)]"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] font-[family-name:var(--font-display)] text-[14px] font-semibold text-[var(--color-primary)]"
                 >
                   {getInitials(item.namaTampilan)}
                 </span>
@@ -50,36 +51,29 @@ export function TestimonialsSection({
               </div>
 
               <div
-                className="mt-4 flex items-center gap-1"
+                className="mt-4 flex items-center gap-0.5"
                 role="img"
                 aria-label={`Rating ${item.rating} dari 5`}
               >
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <svg
+                  <MaterialIcon
                     key={star}
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill={star <= item.rating ? "currentColor" : "none"}
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                    className={
+                    name="star"
+                    filled={star <= item.rating}
+                    className={`text-[18px] ${
                       star <= item.rating
                         ? "text-[var(--color-primary)]"
-                        : "text-[var(--color-hairline)]"
-                    }
-                  >
-                    <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.47L12 17.31l-5.8 3.06 1.11-6.47-4.7-4.58 6.49-.94L12 2.5z" />
-                  </svg>
+                        : "text-[var(--color-muted-soft)]"
+                    }`}
+                  />
                 ))}
               </div>
 
-              <p className="mt-3 text-[14px] leading-[1.6] text-[var(--color-body)] md:text-[15px]">
+              <p className="mt-3 text-[14px] leading-[1.65] text-[var(--color-body)] md:text-[15px]">
                 {item.ulasan}
               </p>
 
-              <p className="mt-auto pt-4 text-[13px] font-medium text-[var(--color-muted)]">
+              <p className="mt-auto border-t border-[var(--color-hairline-soft)] pt-3.5 text-[13px] font-medium text-[var(--color-muted)]">
                 Theme: {item.templateNama}
               </p>
             </article>

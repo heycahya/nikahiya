@@ -87,6 +87,8 @@ export default async function OrderTrackingPage({
             detail.templateName,
             settings.nomorWhatsAppOrder,
           )}
+          detailMempelaiAcara={detail.order.detail_mempelai_acara ?? null}
+          amplopDigitalTamu={detail.order.amplop_digital_tamu ?? null}
           existingTestimonial={
             detail.testimonial
               ? {
