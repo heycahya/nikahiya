@@ -273,6 +273,12 @@ export async function createOrderFromCheckout(
     p_kode_promo: input.kodePromo ?? null,
     p_catatan_pelanggan: input.catatan,
     p_sumber_order: source,
+    p_nama_panggilan_wanita: input.namaPanggilanWanita,
+    p_nama_panggilan_pria: input.namaPanggilanPria,
+    p_jam_acara: input.jamAcara,
+    p_nama_lokasi: input.namaLokasi,
+    p_kota_acara: input.kotaAcara,
+    p_detail_mempelai_acara: input.detailMempelaiAcara ?? {},
   });
 
   if (error || !data) {
@@ -290,25 +296,6 @@ export async function createOrderFromCheckout(
     | undefined;
   if (!row) {
     throw new OrderServiceError("Gagal membaca hasil pembuatan order", 500);
-  }
-
-  const { error: detailsError } = await adminClient
-    .from("orders")
-    .update({
-      nama_panggilan_wanita: input.namaPanggilanWanita,
-      nama_panggilan_pria: input.namaPanggilanPria,
-      jam_acara: input.jamAcara,
-      nama_lokasi: input.namaLokasi,
-      kota_acara: input.kotaAcara,
-      detail_mempelai_acara: input.detailMempelaiAcara ?? {},
-    })
-    .eq("id", row.order_id);
-
-  if (detailsError) {
-    console.warn("Detail hybrid checkout belum tersimpan (cek migrasi 0005)", {
-      code: detailsError.code,
-      message: detailsError.message,
-    });
   }
 
   return {
