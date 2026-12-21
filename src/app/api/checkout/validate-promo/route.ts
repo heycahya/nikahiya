@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { PROMO_FAILURE_MESSAGE } from "@/lib/domain/pricing";
+import {
+  enforceRateLimit,
+  PUBLIC_RATE_LIMITS,
+} from "@/lib/security/rate-limit";
 import { validatePromoCodeForCheckout } from "@/lib/services/orders";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +18,12 @@ const validatePromoBodySchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const rateLimitResponse = enforceRateLimit(
+    request,
+    PUBLIC_RATE_LIMITS.validatePromo,
+  );
+  if (rateLimitResponse) return rateLimitResponse;
+
   let body: unknown;
   try {
     body = await request.json();
