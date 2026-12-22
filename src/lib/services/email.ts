@@ -152,7 +152,7 @@ export async function sendNewOrderEmails(
       <li><strong>Nomor Invoice:</strong> ${escapeHtml(input.nomorInvoice)}</li>
       <li><strong>Tema:</strong> ${escapeHtml(input.templateName)}</li>
       <li><strong>Tanggal Acara:</strong> ${escapeHtml(input.tanggalAcara)}</li>
-      <li><strong>Total Bayar:</strong> ${formattedTotal} (Lunas QRIS)</li>
+      <li><strong>Total Bayar:</strong> ${formattedTotal}</li>
       <li><strong>Batas Bayar:</strong> ${escapeHtml(input.batasBayar)}</li>
     </ul>
     <p style="margin:0 0 16px;">Silakan selesaikan pembayaran QRIS dalam 1×24 jam agar order tidak dibatalkan otomatis, lalu unggah bukti bayarmu pada halaman berikut:</p>
