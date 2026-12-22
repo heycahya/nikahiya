@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -41,8 +43,13 @@ function resolveMetadataBase(): URL {
   }
 }
 
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim() ?? "";
+
 export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   title: {
     default: `${SITE_NAME} — ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
@@ -90,6 +97,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID?.trim() ?? "";
+
   return (
     <html
       lang="id"
@@ -120,6 +129,8 @@ export default function RootLayout({
           </main>
           <Footer />
         </MotionProvider>
+        <Analytics />
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

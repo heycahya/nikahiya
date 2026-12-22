@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import {
+  trackBeginCheckout,
+  trackOrderCreated,
+} from "@/lib/analytics/events";
 import { formatRupiah } from "@/lib/domain/pricing";
 import type { ActivePublicCampaign } from "@/lib/services/landing";
 import type { CatalogTemplateItem } from "@/lib/services/templates";
@@ -68,6 +72,7 @@ export function CheckoutDataForm({
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const trackedCheckoutRef = useRef(false);
 
   const activeDiscount = appliedPromo
     ? appliedPromo.potonganPromo
@@ -79,6 +84,12 @@ export function CheckoutDataForm({
     : autoCampaign
       ? autoCampaign.hargaSetelahDiskon
       : hargaNormal;
+
+  useEffect(() => {
+    if (trackedCheckoutRef.current) return;
+    trackedCheckoutRef.current = true;
+    trackBeginCheckout({ templateSlug: template.slug, value: displayedTotal });
+  }, [displayedTotal, template.slug]);
 
   const handleApplyPromo = async () => {
     setPromoError(null);
@@ -186,13 +197,24 @@ export function CheckoutDataForm({
       const json = (await response.json()) as {
         ok: boolean;
         error?: string;
-        data?: { nextUrl: string };
+        data?: {
+          nextUrl: string;
+          kodeOrder?: string;
+          totalBayar?: number;
+        };
       };
       if (!response.ok || !json.ok || !json.data) {
         setSubmitError(
           json.error ?? "Gagal membuat order. Periksa kembali datamu.",
         );
         return;
+      }
+      if (json.data.kodeOrder && typeof json.data.totalBayar === "number") {
+        trackOrderCreated({
+          kodeOrder: json.data.kodeOrder,
+          templateSlug: template.slug,
+          totalBayar: json.data.totalBayar,
+        });
       }
       router.push(json.data.nextUrl);
     } catch {

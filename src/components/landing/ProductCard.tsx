@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { formatRupiah } from "@/lib/domain/pricing";
 import type { ActivePublicCampaign } from "@/lib/services/landing";
 import type { CatalogTemplateItem } from "@/lib/services/templates";
+import { BuyTemplateLink } from "./BuyTemplateLink";
 
 interface ProductCardProps {
   readonly template: CatalogTemplateItem;
@@ -105,14 +105,15 @@ export function ProductCard({
             <span className="sr-only"> (membuka tab baru)</span>
             <MaterialIcon name="open_in_new" className="text-[17px]" />
           </a>
-          <Link
+          <BuyTemplateLink
             href={checkoutHref}
-            prefetch={false}
+            templateSlug={template.slug}
+            templateName={template.nama}
             className="btn-primary w-full px-4"
           >
             <span>Beli</span>
             <MaterialIcon name="arrow_forward" className="text-[17px]" />
-          </Link>
+          </BuyTemplateLink>
         </div>
       </div>
     </article>

@@ -21,6 +21,11 @@ import {
   STORAGE_BUCKETS,
   validatePaymentProofFile,
 } from "@/lib/supabase/storage";
+import { buildCheckoutPaymentPath } from "@/lib/domain/invoice";
+import {
+  sendNewOrderEmails,
+  sendPaymentProofUploadedEmail,
+} from "@/lib/services/email";
 import {
   fetchActiveCampaign,
   type ActivePublicCampaign,
@@ -252,7 +257,7 @@ export async function createOrderFromCheckout(
 
   const { data: template, error: templateError } = await adminClient
     .from("templates")
-    .select("id")
+    .select("id, nama")
     .eq("slug", input.templateSlug)
     .eq("status_aktif", true)
     .maybeSingle();
@@ -261,12 +266,14 @@ export async function createOrderFromCheckout(
     throw new OrderServiceError("Template tidak ditemukan atau tidak aktif", 400);
   }
 
+  const templateRow = template as { id: string; nama: string };
+
   const { data, error } = await adminClient.rpc("create_order_atomic", {
     p_nama: input.namaPemesan,
     p_nomor_whatsapp: input.nomorWhatsApp,
     p_nomor_whatsapp_normalized: normalizeWhatsAppNumber(input.nomorWhatsApp),
     p_email: input.email,
-    p_template_id: (template as { id: string }).id,
+    p_template_id: templateRow.id,
     p_nama_mempelai_wanita: input.namaMempelaiWanita,
     p_nama_mempelai_pria: input.namaMempelaiPria,
     p_tanggal_acara: input.tanggalAcara,
@@ -296,6 +303,28 @@ export async function createOrderFromCheckout(
     | undefined;
   if (!row) {
     throw new OrderServiceError("Gagal membaca hasil pembuatan order", 500);
+  }
+
+  try {
+    await sendNewOrderEmails({
+      kodeOrder: row.kode_order,
+      nomorInvoice: row.nomor_invoice,
+      customerName: input.namaPemesan,
+      customerEmail: input.email,
+      customerWhatsApp: input.nomorWhatsApp,
+      templateName: templateRow.nama,
+      namaMempelaiWanita: input.namaMempelaiWanita,
+      namaMempelaiPria: input.namaMempelaiPria,
+      tanggalAcara: input.tanggalAcara,
+      totalBayar: row.total_bayar,
+      batasBayar: row.batas_bayar,
+      trackingUrl: buildCheckoutPaymentPath(row.kode_order, row.tracking_token),
+    });
+  } catch (emailError) {
+    console.error("Gagal memicu email order baru", {
+      kodeOrder: row.kode_order,
+      message: emailError instanceof Error ? emailError.message : String(emailError),
+    });
   }
 
   return {
@@ -518,6 +547,34 @@ export async function submitPaymentProofForOrder(
     console.error("Gagal mencatat log upload bukti bayar", {
       orderId: order.id,
       message: logInsertRes.error.message,
+    });
+  }
+
+  try {
+    const [customerRes, templateRes] = await Promise.all([
+      adminClient
+        .from("customers")
+        .select("nama")
+        .eq("id", order.customer_id)
+        .maybeSingle(),
+      adminClient
+        .from("templates")
+        .select("nama")
+        .eq("id", order.template_id)
+        .maybeSingle(),
+    ]);
+    await sendPaymentProofUploadedEmail({
+      kodeOrder: order.kode_order,
+      templateName:
+        (templateRes.data as { nama: string } | null)?.nama ?? "Undangan Digital",
+      customerName:
+        (customerRes.data as { nama: string } | null)?.nama ?? "Pelanggan",
+      totalBayar: order.total_bayar,
+    });
+  } catch (emailError) {
+    console.error("Gagal memicu email bukti bayar", {
+      kodeOrder: order.kode_order,
+      message: emailError instanceof Error ? emailError.message : String(emailError),
     });
   }
 
